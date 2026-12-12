@@ -331,7 +331,7 @@ function home(){
  </div></div></div>`;
 }
 function row(a){return `<li class="row"><div class="fig"><b>${a.fig}</b><small>${a.figL}</small></div>
- <div><div class="tag">${a.tag}</div><h3><a href="#a-${a.id}">${a.title}</a></h3><p>${a.sum[0].replace(/\[\[|\]\]/g,'')}</p>
+ <div><div class="tag">${a.tag}</div><h3><a href="${a.href||'#a-'+a.id}">${a.title}</a></h3><p>${(a.s||a.sum[0]).replace(/\[\[|\]\]/g,'')}</p>
  <div class="meta">${hot(a.hot)}<span>난이도 ${a.lv}</span>${done(a.id)}</div></div></li>`}
 
 function article(id){
@@ -362,16 +362,19 @@ function article(id){
 }
 
 let F='전체';
+/* 지난 기사 누적 목록(최신 호가 앞). 새 호 발행 때 직전 호 기사들을 요약 형태로 맨 앞에 추가 */
+const ARCH=[];
 function archive(){
- const tags=['전체',...new Set(A.flatMap(a=>a.tag.split(' · ')))];
- const list=A.filter(a=>F==='전체'||a.tag.includes(F));
+ const all=[...A.map(a=>({...a,vol:ISSUE.vol,range:ISSUE.range})),...ARCH];
+ const tags=['전체',...new Set(all.flatMap(a=>a.tag.split(' · ')))];
+ const list=all.filter(a=>F==='전체'||a.tag.split(' · ').includes(F));
+ const vols=[...new Set(list.map(a=>a.vol))];
  return `<div class="wrap band">
  <h1 style="font-size:clamp(32px,4.6vw,48px)">트렌드 아카이브</h1>
- <p style="color:var(--mut)">지난 호의 기사를 태그로 골라 볼 수 있어요.</p>
+ <p style="color:var(--mut)">지금까지 실린 기사 ${all.length}개를 태그로 골라 볼 수 있어요.</p>
  <div class="chips" style="margin:18px 0" role="group" aria-label="태그 필터">${tags.map(t=>`<button class="chip f-chip ${t===F?'on':''}" data-f="${t}" aria-pressed="${t===F}">${t}</button>`).join('')}</div>
- <div class="sec"><h2>Vol.1 · ${ISSUE.range}</h2><span>${list.length}개 기사</span></div>
- <ol class="rows">${list.map(row).join('')}</ol>
- <div class="sec" style="margin-top:32px"><h2>지난 호</h2></div>
+ ${vols.map(v=>{const g=list.filter(a=>a.vol===v);return `<div class="sec"><h2>Vol.${v} · ${g[0].range}</h2><span>${g.length}개 기사</span></div><ol class="rows">${g.map(row).join('')}</ol>`}).join('')}
+ <div class="sec" style="margin-top:32px"><h2>지난 호 전체 보기</h2></div>
  ${ISSUE.past.length?`<ol class="rows">${ISSUE.past.map(x=>`<li class="row"><div class="fig"><b>Vol.${x.vol}</b></div><div><h3><a href="${x.file}">${x.title}</a></h3><p>${x.range}</p></div></li>`).join('')}</ol>`:'<p style="color:var(--mut)">Vol.1이 첫 호예요. 다음 호부터 여기에 쌓여요.</p>'}</div>`;
 }
 
