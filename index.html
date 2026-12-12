@@ -349,7 +349,7 @@ function home(){
    <p class="mutd" style="font-size:14px">${TOOL.trend} <a href="${TOOL.src[1]}" target="_blank" rel="noopener">${TOOL.src[0]}</a></p></div>
   <div class="box"><div class="lbl">유튜버는 뭘 다뤘나</div><h3>${ISSUE.ytTitle}</h3>
    <ul>${YT.map(y=>`<li><a href="${y[3]}" target="_blank" rel="noopener"><b>${y[1]}</b></a><br><span class="mutd" style="font-size:14px">${y[0]} · ${y[2]}</span></li>`).join('')}</ul>
-   <p class="mutd" style="font-size:14px">100초 안팎으로 개발 트렌드를 요약하는 해외 채널이에요. 국내 채널은 다음 호부터 함께 다룰게요.</p></div>
+   ${ISSUE.ytNote?`<p class="mutd" style="font-size:14px">${ISSUE.ytNote}</p>`:''}</div>
   <div class="box"><div class="lbl">${ISSUE.per} 개발 상식</div><h3>${LAST().n}화. ${LAST().t}</h3><p>${LAST().d}. 이번 호 기사를 읽기 전에 알아 두면 모든 기사가 더 잘 보여요.</p>
    <div class="bar"><i style="width:${ep/EPS.length*100}%"></i></div><p class="mutd" style="font-size:14px;margin-top:0">연재 ${EPS.length}화 중 ${ep}화 읽음</p>
    <a class="btn" href="#ep-${LAST().n}">${LAST().n}화 읽기 →</a></div>
