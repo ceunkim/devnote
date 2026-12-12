@@ -5,4 +5,4 @@ Reddit, Hacker News, Product Hunt, IT 유튜버가 주목한 이슈를 쉬운 �
 
 - 사이트: https://ceunkim.github.io/devnote/
 - 지난 호: `issues/` 폴더
-- 발행: 매주 금요일 (조사 → 작성 → 검수 → 발행)
+- 발행: 매일 아침 (조사 → 작성 → 검수 → 발행)

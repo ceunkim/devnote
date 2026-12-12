@@ -141,13 +141,14 @@ footer p{color:var(--mut);font-size:14px;max-width:80ch}
 </div></header>
 <main id="app"><div class="wrap band"><p>불러오는 중…</p></div></main>
 <footer><div class="wrap band">
-  <p><b>기획자의 개발노트</b> · Vol.1 (2026년 12월 6일~12일). Reddit, Hacker News, Product Hunt, IT 유튜버(Fireship 등)와 뉴스 브리핑에서 화제가 된 내용을 요약했습니다. 일부 수치와 세부 내용은 커뮤니티 및 뉴스레터 보도 기준이며, 각 기사 하단의 원문 링크에서 확인할 수 있습니다. 읽음 기록은 이 브라우저에만 저장됩니다.</p>
+  <p><b>기획자의 개발노트</b> · <span id="fv">Vol.1 (2026년 12월 6일~12일)</span>. Reddit, Hacker News, Product Hunt, IT 유튜버(Fireship 등)와 뉴스 브리핑에서 화제가 된 내용을 요약했습니다. 일부 수치와 세부 내용은 커뮤니티 및 뉴스레터 보도 기준이며, 각 기사 하단의 원문 링크에서 확인할 수 있습니다. 읽음 기록은 이 브라우저에만 저장됩니다.</p>
 </div></footer>
 <div id="pop" role="dialog" aria-live="polite"><button class="x" aria-label="닫기">×</button><h4></h4><p></p><a href="#words">용어사전에서 보기 →</a></div>
 
 <script>
 {
-const ISSUE={vol:1,range:'2026년 12월 2주차 · 12/6–12/12',kw:['AI와 암호','오픈 웨이트 모델','플랫폼 신뢰','허수 지표']};
+/* 호 정보: per는 '이번 주'(주간 호) 또는 '오늘'(일간 호). past는 지난 호 목록(최신이 앞) */
+const ISSUE={vol:1,range:'2026년 12월 2주차 · 12/6–12/12',per:'이번 주',ytTitle:'Fireship의 이번 주 영상',kw:['AI와 암호','오픈 웨이트 모델','플랫폼 신뢰','허수 지표'],past:[]};
 
 const A=[
 {id:'crypto',tag:'AI · 보안',hot:5,lv:'보통',fig:'1,506점',figL:'NSA의 양자내성암호 권고 글, 해커뉴스 반응',
@@ -305,7 +306,7 @@ function home(){
   <div>
    <div class="vol"><b>Vol.${ISSUE.vol}</b><span>${ISSUE.range}</span></div>
    <div class="kw">${ISSUE.kw.map(k=>`<span>${k}</span>`).join('')}</div>
-   <div class="lbl">이번 주 헤드라인 · ${h.tag}</div>
+   <div class="lbl">${ISSUE.per} 헤드라인 · ${h.tag}</div>
    <h1>${h.title}</h1>
    <p>${h.sum[0].replace(/\[\[|\]\]/g,'')}</p>
    <div class="meta" style="margin-bottom:18px">${hot(h.hot)}<span>난이도 ${h.lv}</span>${done(h.id)}</div>
@@ -314,19 +315,19 @@ function home(){
   <div class="art">${lock}</div>
  </div></div>
  <div class="wrap">
-  <div class="sec"><h2>이번 주 핫이슈</h2><span>${A.length}개 중 ${read}개 읽음</span></div>
+  <div class="sec"><h2>${ISSUE.per} 핫이슈</h2><span>${A.length}개 중 ${read}개 읽음</span></div>
   <ol class="rows">${rest.map(row).join('')}</ol>
  </div>
  <div class="inv" style="margin-top:40px"><div class="wrap band"><div class="trio">
   <div class="box"><div class="lbl">실무 툴 픽</div><h3>${TOOL.name}</h3><p>${TOOL.sub}</p>
    <ul>${TOOL.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
    <p class="mutd" style="font-size:14px">${TOOL.trend} <a href="${TOOL.src[1]}" target="_blank" rel="noopener">${TOOL.src[0]}</a></p></div>
-  <div class="box"><div class="lbl">유튜버는 뭘 다뤘나</div><h3>Fireship의 이번 주 영상</h3>
+  <div class="box"><div class="lbl">유튜버는 뭘 다뤘나</div><h3>${ISSUE.ytTitle}</h3>
    <ul>${YT.map(y=>`<li><a href="${y[3]}" target="_blank" rel="noopener"><b>${y[1]}</b></a><br><span class="mutd" style="font-size:14px">${y[0]} · ${y[2]}</span></li>`).join('')}</ul>
    <p class="mutd" style="font-size:14px">100초 안팎으로 개발 트렌드를 요약하는 해외 채널이에요. 국내 채널은 다음 호부터 함께 다룰게요.</p></div>
-  <div class="box"><div class="lbl">이번 주 개발 상식</div><h3>1화. ${EPS[0].t}</h3><p>${EPS[0].d}. 이번 호 기사를 읽기 전에 알아 두면 모든 기사가 더 잘 보여요.</p>
+  <div class="box"><div class="lbl">${ISSUE.per} 개발 상식</div><h3>${LAST().n}화. ${LAST().t}</h3><p>${LAST().d}. 이번 호 기사를 읽기 전에 알아 두면 모든 기사가 더 잘 보여요.</p>
    <div class="bar"><i style="width:${ep/EPS.length*100}%"></i></div><p class="mutd" style="font-size:14px;margin-top:0">연재 ${EPS.length}화 중 ${ep}화 읽음</p>
-   <a class="btn" href="#ep-1">1화 읽기 →</a></div>
+   <a class="btn" href="#ep-${LAST().n}">${LAST().n}화 읽기 →</a></div>
  </div></div></div>`;
 }
 function row(a){return `<li class="row"><div class="fig"><b>${a.fig}</b><small>${a.figL}</small></div>
@@ -355,7 +356,7 @@ function article(id){
  <aside class="side"><div class="stick">
   <button class="btn ${S.read[a.id]?'ghost':'red'}" id="rd" data-id="${a.id}">${S.read[a.id]?'읽음 표시 취소':'다 읽었어요'}</button>
   ${terms.length?`<div><h3>이 글에 나온 용어</h3><div class="chips">${terms.map(t=>`<button class="chip term-chip" data-t="${t}">${t}</button>`).join('')}</div></div>`:''}
-  <div><h3>더 깊이 이해하려면</h3><a href="#ep-1">개발 상식 1화. 웹/앱은 어떻게 동작할까? →</a></div>
+  <div><h3>더 깊이 이해하려면</h3><a href="#ep-${LAST().n}">개발 상식 ${LAST().n}화. ${LAST().t} →</a></div>
   <div class="src"><h3>원문 · 출처</h3>${a.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('')}</div>
  </div></aside></div></div>`;
 }
@@ -371,7 +372,7 @@ function archive(){
  <div class="sec"><h2>Vol.1 · ${ISSUE.range}</h2><span>${list.length}개 기사</span></div>
  <ol class="rows">${list.map(row).join('')}</ol>
  <div class="sec" style="margin-top:32px"><h2>지난 호</h2></div>
- <p style="color:var(--mut)">Vol.1이 첫 호예요. 다음 호부터 여기에 쌓여요.</p></div>`;
+ ${ISSUE.past.length?`<ol class="rows">${ISSUE.past.map(x=>`<li class="row"><div class="fig"><b>Vol.${x.vol}</b></div><div><h3><a href="${x.file}">${x.title}</a></h3><p>${x.range}</p></div></li>`).join('')}</ol>`:'<p style="color:var(--mut)">Vol.1이 첫 호예요. 다음 호부터 여기에 쌓여요.</p>'}</div>`;
 }
 
 let LT='series';
@@ -395,14 +396,10 @@ function glist(q){
  .map(([k,v])=>`<div id="w-${encodeURIComponent(k)}"><h3>${k}<label class="know"><input type="checkbox" data-k="${k}" ${S.known[k]?'checked':''}>알아요</label></h3><p>${v}</p></div>`).join('')||'<p>찾는 용어가 없어요.</p>';
 }
 
-function episode(n){
- if(n!==1) return learn('series');
- const r=S.ep[1];
- return `<div class="wrap band"><a href="#learn" style="font-size:14px;color:var(--mut)">← 개발 상식 연재</a>
- <div class="ahead"><div class="tag" style="margin-top:14px">개발 상식 연재 1화</div><h1>웹/앱은 어떻게 동작할까?</h1>
- <p style="color:var(--mut);margin:0">약 5분 · 모든 기사의 바탕이 되는 기초</p></div>
- <div class="agrid"><article class="body">
- <section><h2>한 줄 요약</h2><p>우리가 보는 모든 화면은 <b>요청</b>과 <b>응답</b>의 결과예요. 내 기기([[클라이언트]])가 "이거 주세요"라고 요청하면, 멀리 있는 컴퓨터([[서버]])가 처리해서 결과를 돌려줘요.</p></section>
+/* 연재 본문: 새 화는 EPB에 추가하고 EPS의 ok를 true로 */
+const EPB={
+1:{min:'약 5분 · 모든 기사의 바탕이 되는 기초',terms:['클라이언트','서버','API','DNS','HTTPS','데이터베이스'],body:`
+<section><h2>한 줄 요약</h2><p>우리가 보는 모든 화면은 <b>요청</b>과 <b>응답</b>의 결과예요. 내 기기([[클라이언트]])가 "이거 주세요"라고 요청하면, 멀리 있는 컴퓨터([[서버]])가 처리해서 결과를 돌려줘요.</p></section>
  <section><h2>식당으로 비유하면</h2>
   <div class="map"><div><b>손님</b><small>클라이언트 · 브라우저, 앱</small></div><div><b>주문서</b><small>API · 정해진 주문 방식</small></div><div><b>주방</b><small>서버 · 요청 처리</small></div><div><b>창고</b><small>데이터베이스 · 정보 보관</small></div></div>
   <p>손님은 주방에 직접 들어가지 않고, 정해진 주문서로 주문해요. 주방은 창고에서 재료를 꺼내 요리하고 접시에 담아 내보내요. 앱도 똑같이 움직여요.</p></section>
@@ -421,11 +418,21 @@ function episode(n){
   <li>새로고침 없이 바로 바뀌어야 하는 화면(실시간 알림, 채팅)은 일반 요청-응답과 다른 방식이 필요해서 공수가 커요.</li></ul></section>
  <section><h2>개발자랑 대화할 때</h2><div class="talk">"이 화면 데이터는 처음에 한 번에 받아 오나요, 스크롤할 때마다 나눠서 받나요? 요청이 실패하면 어떤 화면을 보여줄까요?"</div></section>
  <section><h2>이번 호와 연결하기</h2><p>헤드라인 기사의 <a href="#a-crypto">"AI가 인터넷 자물쇠를 땄다?"</a>는 3단계의 HTTPS 암호화 이야기이고, <a href="#a-voice">"0.39초 만에 대답하는 AI"</a>는 3~5단계에 걸리는 시간(레이턴시) 이야기예요.</p></section>
- </article>
+`}};
+const LAST=()=>EPS.filter(e=>e.ok&&EPB[e.n]).pop()||EPS[0];
+
+function episode(n){
+ const e=EPS.find(x=>x.n===n),b=EPB[n];
+ if(!e||!b) return learn('series');
+ const r=S.ep[n],nx=EPS.find(x=>x.n===n+1);
+ return `<div class="wrap band"><a href="#learn" style="font-size:14px;color:var(--mut)">← 개발 상식 연재</a>
+ <div class="ahead"><div class="tag" style="margin-top:14px">개발 상식 연재 ${n}화</div><h1>${e.t}</h1>
+ <p style="color:var(--mut);margin:0">${b.min}</p></div>
+ <div class="agrid"><article class="body">${b.body}</article>
  <aside class="side"><div class="stick">
-  <button class="btn ${r?'ghost':'red'}" id="epd">${r?'읽음 표시 취소':'1화 다 읽었어요'}</button>
-  <div><h3>다음 화 예고</h3><p style="margin:0">2화. 프론트엔드와 백엔드, 누가 뭘 하나</p></div>
-  <div><h3>이 글에 나온 용어</h3><div class="chips">${['클라이언트','서버','API','DNS','HTTPS','데이터베이스'].map(t=>`<button class="chip term-chip" data-t="${t}">${t}</button>`).join('')}</div></div>
+  <button class="btn ${r?'ghost':'red'}" id="epd" data-n="${n}">${r?'읽음 표시 취소':n+'화 다 읽었어요'}</button>
+  ${nx?`<div><h3>다음 화 예고</h3><p style="margin:0">${nx.n}화. ${nx.t}</p></div>`:''}
+  <div><h3>이 글에 나온 용어</h3><div class="chips">${b.terms.map(t=>`<button class="chip term-chip" data-t="${t}">${t}</button>`).join('')}</div></div>
  </div></aside></div></div>`;
 }
 
@@ -458,7 +465,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#pop .x')){pop.classList.remove('show');return}
  const rd=e.target.closest('#rd');
  if(rd){S.read[rd.dataset.id]=!S.read[rd.dataset.id];save();go();return}
- if(e.target.closest('#epd')){S.ep[1]=!S.ep[1];save();go();return}
+ const ed=e.target.closest('#epd');
+ if(ed){const k=ed.dataset.n;S.ep[k]=!S.ep[k];save();go();return}
  const f=e.target.closest('.f-chip');
  if(f){F=f.dataset.f;app.innerHTML=archive();return}
 });
