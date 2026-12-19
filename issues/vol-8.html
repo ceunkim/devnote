@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기획자의 개발노트</title>
+<meta name="claude:search" content="비전공 기획자를 위한 매일 발행 IT 트렌드 매거진. 레딧, 해커뉴스, IT 유튜버가 주목한 이슈를 쉬운 기사로 풀고, 실무 활용법과 개발자와 대화하는 문장, 개발 상식 연재와 용어사전을 함께 담았다. 흰 바탕에 검정과 빨강의 스위스 타이포그래피 스타일 뉴스레터.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#111,#e9e9e9);--soft:light-dark(#f1f1f1,#1b1b1b);--red:light-dark(#e4002b,#ff3355);--f:'Archivo','Noto Sans KR',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:900;letter-spacing:-.02em}
+.wide{font-stretch:112%;font-weight:800}
+/* header */
+header{border-bottom:4px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.logo{font-weight:900;font-size:clamp(19px,2.4vw,24px);text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.logo i{width:16px;height:16px;background:var(--red);display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 14px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a.on{border-color:var(--red);color:var(--red)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.vol{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;color:var(--mut);font-weight:700}
+.vol b{font-size:clamp(64px,10vw,128px);line-height:.85;color:var(--ink);font-stretch:112%;font-weight:800;letter-spacing:-.04em}
+.kw{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.kw span{border:2px solid var(--line);padding:4px 10px;font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);margin:6px 0 14px}
+.hero p{font-size:17px;max-width:60ch;margin:0 0 20px}
+.lbl{font-size:14px;font-weight:700;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.art svg{width:100%;height:auto;display:block}
+/* list */
+.sec{border-top:4px solid var(--line);padding-top:14px;margin-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:clamp(24px,3vw,32px)}
+.sec span{color:var(--mut);font-size:14px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(14px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line)}
+.fig b{display:block;font-size:clamp(40px,5.5vw,68px);line-height:.95;font-stretch:112%;font-weight:800;letter-spacing:-.03em}
+.fig small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.row h3{font-size:clamp(20px,2.3vw,26px);margin:6px 0 8px}
+.row h3 a{text-decoration:none}
+.row h3 a:hover{color:var(--red)}
+.row p{margin:0 0 10px;color:var(--mut);max-width:68ch}
+.meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut)}
+.tag{font-weight:700;color:var(--red);font-size:14px}
+.hot{display:inline-flex;gap:3px;align-items:center}
+.hot i{width:14px;height:8px;background:var(--soft);display:inline-block}
+.hot i.f{background:var(--red)}
+.done{font-size:13px;font-weight:700;border:1.5px solid var(--mut);padding:1px 7px;color:var(--mut)}
+/* 3 col band */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.box{border-top:4px solid var(--line);padding-top:14px}
+.box h3{font-size:22px;margin:6px 0 10px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin-bottom:8px}
+.bar{height:10px;background:var(--soft);margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--red)}
+.inv{background:var(--ink);color:var(--bg)}
+.inv .box{border-color:var(--bg)}
+.inv .mutd{color:light-dark(#bdbdbd,#555)}
+.inv .btn{background:var(--bg);color:var(--ink)}
+.inv .bar{background:light-dark(#333,#ddd)}
+/* article */
+.ahead{border-bottom:4px solid var(--line);padding-bottom:24px}
+.ahead h1{font-size:clamp(30px,4.6vw,50px);margin:10px 0 16px;max-width:22ch}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,56px);padding-top:24px}
+.body section{padding:18px 0;border-bottom:1px solid var(--soft)}
+.body h2{font-size:20px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.body h2 small{font-size:13px;color:var(--red);font-weight:700}
+.body p{margin:0 0 10px;max-width:68ch;font-size:17px}
+.body ul{margin:0;padding-left:20px;max-width:68ch;font-size:17px}
+.body table{border-collapse:collapse;font-size:15px;margin:10px 0 4px}.body th,.body td{border:1px solid var(--line);padding:6px 12px;text-align:left;white-space:nowrap}.body th{background:var(--soft)}
+.body li{margin-bottom:6px}
+.talk{background:var(--soft);padding:16px 18px;font-size:17px;font-weight:500;border-left:4px solid var(--red);max-width:68ch}
+.concept{background:var(--ink);color:var(--bg);padding:20px 22px;max-width:68ch}
+.concept p{font-size:16px}
+.note{font-size:14px;color:var(--mut);border:1.5px dashed var(--mut);padding:10px 12px;max-width:68ch}
+.side{position:relative}
+.side .stick{position:sticky;top:92px;display:grid;gap:18px}
+.side h3{font-size:16px;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:transparent;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.term{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted var(--red) 2px;text-underline-offset:4px;cursor:help}
+.src a{display:block;font-size:14px;margin-bottom:6px;color:var(--mut)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px}
+/* learn */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.eps{list-style:none;padding:0;margin:0}
+.eps li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.eps .n{font-size:40px;font-stretch:112%;font-weight:800;line-height:1}
+.eps .soon{color:var(--mut)}
+.eps h3{font-size:19px}
+.eps p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px}
+.gl div{border-top:1px solid var(--line);padding:14px 0}
+.gl h3{font-size:18px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.gl p{margin:6px 0 0;font-size:15px}
+.know{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.know input{width:18px;height:18px;accent-color:var(--red)}
+input[type=search]{font-size:16px;padding:10px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(420px,100%);min-height:44px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tr b{font-size:18px}
+.steps{list-style:none;padding:0;margin:10px 0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.steps li::before{counter-increment:s;content:counter(s);font-size:28px;font-weight:800;font-stretch:112%;color:var(--red);line-height:1}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.map div{border:2px solid var(--line);padding:12px}
+.map b{display:block;font-size:15px}
+.map small{color:var(--mut);font-size:13px}
+/* popover */
+#pop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);padding:16px 18px;z-index:50;display:none;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#pop.show{display:block}
+#pop h4{margin:0 0 4px;font-size:18px}
+#pop p{margin:0 0 10px;font-size:15px}
+#pop .x{position:absolute;top:6px;right:8px;background:none;border:0;color:inherit;font-size:22px;width:44px;height:44px;cursor:pointer}
+#pop a{font-weight:700;font-size:14px}
+footer{border-top:4px solid var(--line);margin-top:24px}
+footer p{color:var(--mut);font-size:14px;max-width:80ch}
+@media(max-width:900px){.hero,.agrid{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.side .stick{position:static}.art{max-width:420px}header{position:static}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tr{grid-template-columns:minmax(0,1fr);gap:4px}.eps li{grid-template-columns:48px minmax(0,1fr)}.eps li>:last-child{grid-column:2;justify-self:start}.eps .n{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.row h3 a,nav a{transition:color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#home"><i></i>기획자의 개발노트</a>
+  <nav aria-label="메뉴"><a href="#home" data-n="home">이번 호</a><a href="#archive" data-n="archive">트렌드 아카이브</a><a href="#learn" data-n="learn">배우기</a></nav>
+</div></header>
+<main id="app"><div class="wrap band"><p>불러오는 중…</p></div></main>
+<footer><div class="wrap band">
+  <p><b>기획자의 개발노트</b> · <span id="fv">Vol.8 (2026년 12월 19일)</span>. Reddit, Hacker News, Product Hunt, IT 유튜버(Fireship 등)와 뉴스 브리핑에서 화제가 된 내용을 요약했습니다. 일부 수치와 세부 내용은 커뮤니티 및 뉴스레터 보도 기준이며, 각 기사 하단의 원문 링크에서 확인할 수 있습니다. 읽음 기록은 이 브라우저에만 저장됩니다.</p>
+</div></footer>
+<div id="pop" role="dialog" aria-live="polite"><button class="x" aria-label="닫기">×</button><h4></h4><p></p><a href="#words">용어사전에서 보기 →</a></div>
+
+<script>
+{
+/* 호 정보: per는 '이번 주'(주간 호) 또는 '오늘'(일간 호). past는 지난 호 목록(최신이 앞) */
+const ISSUE={"vol":8,"range":"2026년 12월 19일 (토)","per":"오늘","ytTitle":"오늘의 IT 유튜버 영상","kw":["AI 비서와 비밀","실시간 AI","오픈 웨이트","메모리 부족"],"past":[{"vol":7,"range":"2026년 12월 18일 (금)","title":"미국 4개 주, 안전 증명 전까지 최첨단 AI 훈련을 멈추라며 AI 회사들에 소송","file":"/devnote/issues/vol-7.html"},{"vol":6,"range":"2026년 12월 17일 (목)","title":"TV가 시험 문제를 알아봤다? 펌웨어에서 나온 리뷰 매체 이름","file":"/devnote/issues/vol-6.html"},{"vol":5,"range":"2026년 12월 16일 (수)","title":"말하면 맥이 움직인다, OpenAI \"Skydive\" 공개","file":"/devnote/issues/vol-5.html"},{"vol":4,"range":"2026년 12월 15일 (화)","title":"전 국민 무료 AI 비서 \"AI for All\", 오늘 오전 10시 문 열었다","file":"/devnote/issues/vol-4.html"},{"vol":3,"range":"2026년 12월 14일 (월)","title":"OpenAI, 수학 난제 증명 주장 원고 12편 공개, 진짜 시험은 이제부터","file":"/devnote/issues/vol-3.html"},{"vol":2,"range":"2026년 12월 12일 (토)","title":"GPT-6.3 Astra 공개, 이제 AI가 영상을 \"보고\" 소리를 \"듣는다\"","file":"/devnote/issues/vol-2.html"},{"vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","title":"\"AI가 인터넷 자물쇠를 땄다?\" 소문과 사실 구분하기","file":"/devnote/issues/vol-1.html"}]};
+
+const A=[
+{"id":"signal-1219","tag":"AI · 보안","hot":5,"lv":"보통","fig":"1~2년","figL":"Signal 대표가 \"지금 흐름이 바뀌지 않으면\" 메신저 비밀 보장이 무너질 수 있다고 본 기간","title":"Signal 대표 \"지금 흐름이면 폰 속 AI 비서가 1~2년 안에 메신저 비밀을 무너뜨릴 수 있다\"","sum":["암호화 메신저 Signal을 운영하는 재단의 메러디스 휘태커 대표가 12월 17일(미국 시간) 공개된 미국 IT 매체 The Verge 인터뷰에서 경고를 내놨어요. 휴대폰 [[운영체제]]에 들어간 [[AI 에이전트]]가 앱을 넘나들며 메시지, 메일, 일정, 카드 정보까지 볼 수 있게 되면, 1~2년 안에 Signal이 의미 있는 비밀 보장을 못 하게 될 수 있다는 거예요.","핵심은 [[종단간 암호화]]가 깨지는 게 아니라 \"돌아서 간다\"는 점이에요. 메시지는 보내는 길에서는 잠겨 있지만, 내 화면에 보여 주려면 결국 풀려야 하죠. 운영체제 수준의 AI가 그 풀린 화면을 읽으면 앱이 아무리 잘 잠가도 소용이 없어요. 휘태커는 애플, 구글, 마이크로소프트가 앱 개발사에게 AI 에이전트의 접근을 확실히 막을 수 있는 방법을 줘야 한다고 요구했어요.","Signal은 이미 대응을 시작했어요. 11월 20일 블로그에서 iOS 27에서는 Signal 화면의 스크린샷을 막고, 지원되는 안드로이드 기기에서는 AI 비서가 화면을 읽으려 하면 \"화면 보안\" 설정을 자동으로 켠다고 밝혔어요. 막는 대상으로 애플 Siri의 화면 인식과 구글 Gemini를 꼽았고, 메타 Muse처럼 접근성 권한을 쓰는 외부 AI를 막을 도구도 필요하다며 플랫폼에 요구했어요. 스크린샷이 꼭 필요한 사람은 설정에서 이 보호를 끌 수 있고, 맥(macOS)에서는 아직 막지 못해 시스템 설정에서 Siri 제외 앱에 Signal을 넣으라고 안내했어요."],"why":"요즘 나오는 AI 비서(OpenAI Skydive 등)는 \"화면을 보고 대신 해 주는\" 방향으로 가고 있어요. 편리함의 대가로 앱끼리 지켜 온 칸막이가 약해질 수 있다는 걸 가장 보안에 민감한 회사가 공개적으로 경고한 거예요. 우리 서비스 화면도 사용자의 AI 비서가 읽어 갈 수 있다는 전제로, 어떤 정보를 화면에 보여 줄지 다시 따져 볼 때예요.","easy":"편지를 자물쇠 달린 상자에 넣어 보내도, 받는 사람 집에 집사가 상주하며 펼쳐진 편지를 어깨 너머로 읽는다면 자물쇠는 의미가 없죠. 휘태커는 운영체제에 사는 AI 비서가 그 집사가 될 수 있다고 걱정하는 거예요.","prac":["우리 앱에서 비밀번호, 인증번호, 금융 정보처럼 민감한 화면 목록을 만들고, AI 비서나 화면 녹화가 읽지 못하게 막을지 개발팀과 정하세요. 안드로이드에는 이런 화면을 캡처에서 가리는 기능이 있어요.","AI 비서에게 화면을 막으면 장애인 보조 기능이나 사용자의 정당한 캡처도 함께 막힐 수 있어요. Signal처럼 \"끌 수 있는 보호\"로 둘지, 끄면 어떤 위험을 알려 줄지까지 기획하세요.","반대로 우리가 AI 에이전트 기능을 만든다면, 다른 앱의 화면을 읽을 때 사용자 동의를 어떻게 받고 무엇은 읽지 않을지 원칙을 먼저 적어 두세요."],"talk":"\"이 화면, 사용자 폰의 AI 비서나 화면 녹화가 읽어 갈 수 있어요? 막는다면 손쉬운 사용 기능엔 영향이 없어요?\"","concept":{"t":"종단간 암호화","b":"보내는 사람 기기에서 잠근 메시지를 받는 사람 기기에서만 열 수 있게 하는 방식이에요. 중간에 거치는 서버나 회사도 내용을 못 봐요. 다만 양 끝의 기기 안에서는 메시지가 풀린 채 화면에 떠야 하니, 기기 자체(운영체제나 그 위의 AI)가 내용을 읽는 건 이 방식으로 막을 수 없어요."},"react":"휘태커는 같은 인터뷰에서 정부가 수사를 위해 암호화에 뒷문을 요구하는 것도 위협이라며, 한 사람을 위해 암호화를 약하게 하면 전 세계 모두에게 약해진다고 말했어요. Signal은 11월 블로그에서 구글·애플이 대화에 나서고 있어 조심스럽게 낙관한다고 했지만, 세 회사가 이번 요구에 공개적으로 답했다는 보도는 아직 없어요.","note":"인터뷰 내용은 The Verge 원문을 직접 열람하지 못해, 이를 전한 SOFX 보도 기준입니다. Signal의 스크린샷 차단 내용은 Signal 공식 블로그(11월 20일) 기준입니다. \"1~2년\"은 지금 흐름이 바뀌지 않는다는 전제의 경고이며, 현재 모든 AI 비서가 Signal 메시지를 읽을 수 있다는 뜻은 아닙니다.","src":[["SOFX","https://www.sofx.com/signal-president-warns-ai-agents-could-threaten-encrypted-messaging-within-two-years/"],["The Verge (인터뷰 원문)","https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption"],["Signal 공식 블로그 (11월 20일)","https://signal.org/blog/protecting-your-privacy/"]]},
+{"id":"inkling-1219","tag":"AI · 실시간 음성","hot":4,"lv":"보통","fig":"86.9","figL":"Artificial Analysis 음성 대화 지수 점수 (구글 Gemini 4 Live 고강도 추론 설정은 86.6, 회사 발표)","title":"보고 듣고 말하면서 일도 한다, Thinking Machines \"Inkling Interaction\" 무료 공개","sum":["OpenAI 최고기술책임자 출신 미라 무라티가 이끄는 AI 스타트업 Thinking Machines Lab이 12월 17일 실시간 AI 모델 Inkling Interaction을 미국에서 무료로 써 볼 수 있게 열었어요. 사용자가 보는 화면과 카메라, 말을 계속 따라가면서, 끼어들지 가만히 있을지를 스스로 판단해요.","특징은 대화를 멈추지 않고 일을 한다는 거예요. 어려운 작업은 따로 갈래를 나눠 뒤에서 처리하고 결과를 대화에 다시 합쳐요. 회사 시연에서는 말로 설명한 아이디어를 차트, 3D 모델, 웹페이지로 동시에 만들거나, 수학 문제를 풀다 실수하면 바로 짚어 주는 튜터, 부를 때까지 조용히 있는 의료진 보조 역할을 보여 줬어요. 모델 크기는 전체 약 4,100억 [[파라미터]], 한 번에 쓰는 건 약 116억 개예요.","체험판은 미국에 사는 18세 이상만 쓸 수 있고, 결제 수단을 인증해야 해요(요금은 안 나가요). 하루 15번, 한 번에 6분까지 쓸 수 있고 카메라는 처음에 꺼져 있어요. 대화는 안전 점검을 위해 녹화·보관되지만 모델 학습에는 쓰지 않는대요. 개발자용 [[API]]는 일부 파트너에게만 먼저 열었고, 몇 달 안에 모두에게 열 계획이에요."],"why":"12월 17일 자 6호에서 다룬 Gemini Live처럼, AI가 \"묻고 답하기\"에서 \"옆에서 같이 보며 일하기\"로 바뀌는 흐름이에요. 상담, 교육, 화면 공유 지원처럼 사람이 실시간으로 붙어야 했던 업무에 AI가 들어올 수 있다는 뜻이라, 기획자라면 \"언제 끼어들고 언제 조용히 할지\" 같은 새 설계 질문을 만나게 돼요.","easy":"지금까지 AI가 질문을 받아야 답하는 상담 창구였다면, 이건 옆자리에서 같이 화면을 보다가 필요할 때 \"거기 틀렸어요\" 하고, 시킨 일은 조수에게 넘겨 놓고 대화를 이어 가는 동료에 가까워요.","prac":["실시간 AI를 도입할 업무를 고를 때 \"사용자가 말하는 중에 끼어들어도 되는 상황인가\"를 기준에 넣으세요. 튜터는 실수에 바로 끼어들고, 의료 보조는 부를 때까지 기다리는 식으로 역할마다 달라요.","화면과 카메라를 보는 AI라면 무엇을 녹화·보관하고 학습에 쓰는지 안내 문구를 먼저 정하세요. Inkling도 녹화와 보관, 학습 미사용을 따로 밝혔어요.","응답 속도 목표를 숫자로 정하세요. 이번 발표에서도 Inkling(0.55초)과 Gemini 4 Live(0.41초)처럼 0.1초 단위로 비교했어요."],"talk":"\"이 실시간 AI, 사용자가 말하는 도중에도 끼어들 수 있어요? 그 판단 기준은 우리가 정할 수 있어요?\"","concept":{"t":"총 파라미터와 활성 파라미터","b":"요즘 큰 AI 모델은 여러 전문가 팀을 두고 단어 조각(토큰)마다 일부 팀만 골라 일을 시키는 구조([[MoE]])가 많아요. 총 파라미터는 모델 전체의 크기, 활성 파라미터는 토큰 하나를 처리할 때 실제로 일하는 크기예요. 활성 파라미터가 작을수록 빠르고 싸게 돌릴 수 있어요."},"react":"회사는 첫 소리를 내기까지 약 0.55초로 Gemini 4 Live(0.41초)보다 조금 느리다고 스스로 밝혔어요. 사용자가 말을 끝낼 때까지 일을 미루는 경우가 많고, 체험판은 영상을 1초에 한 장만 봐서 빠른 움직임을 놓칠 수 있으며, 잘 안 보이는 글자를 지어낼 수 있다는 한계도 공개했어요.","note":"성능 수치는 회사 발표 기준이며 독립 검증되지 않았습니다. 체험판 조건과 기능은 바뀔 수 있다고 회사가 밝혔습니다. 체험판은 미국 거주자만 대상이라 한국에서는 쓸 수 없습니다.","src":[["Thinking Machines 공식 발표","https://thinkingmachines.ai/news/inkling-interaction/"],["The Next Web","https://thenextweb.com/news/inkling-interaction-thinking-machines-real-time-ai"],["Dataconomy","https://dataconomy.com/2026/12/18/thinking-machines-opens-limited-preview-of-real-time-ai/"]]},
+{"id":"mistral-1219","tag":"AI · 오픈 모델","hot":4,"lv":"어려움","fig":"0.21달러","figL":"Mistral 5 Flash에 입력 100만 토큰을 넣는 API 가격 (출력은 0.60달러)","title":"유럽 Mistral, 엔비디아와 함께 만든 오픈 웨이트 모델 \"Mistral 5\" 미리 공개","sum":["프랑스 AI 회사 Mistral이 12월 17일 새 모델 Mistral 5 Nano와 Flash를 미리 보기(프리뷰)로 공개했어요. 누구나 내려받아 쓸 수 있는 [[오픈 웨이트]] 모델이고, Mistral과 엔비디아 Nemotron 연합의 사전 학습 팀이 함께 기초 학습을 하고, 마무리 학습은 Mistral이 맡았어요.","작은 Nano는 전체 950억 [[파라미터]] 중 한 번에 70억 개만 쓰는 [[MoE]] 구조라 엔비디아 Hopper GPU 한 장에서 돌아가요. 큰 Flash는 전체 4,220억 개 중 240억 개를 써요. Mistral은 Flash가 독립 평가 기관 Artificial Analysis의 지능 지수에서 40.4점을 받아, 훨씬 큰 중국 DeepSeek, GLM, Qwen 최신 모델과 맞먹는다고 밝혔어요.","가격도 눈에 띄어요. API로 쓰면 100만 [[토큰]]당 Flash는 입력 0.21달러·출력 0.60달러, Nano는 그 절반이에요. 라이선스는 MIT를 고친 형태로, 크게 돈을 버는 회사(모델 호스팅 업체나 대기업)가 아니면 무료로 쓸 수 있대요. 아직 프리뷰라 곧 더 개선된다고 했어요."],"why":"지금까지 \"성능 좋은 오픈 모델\" 하면 중국 모델이 먼저 떠올랐어요. 회사 보안 규정 때문에 중국 모델을 쓰기 어려운 곳이 많은데, 유럽·미국 진영의 선택지가 하나 더 늘어난 셈이에요. 우리 회사 서버에서 직접 돌리는 AI를 검토한다면 후보가 늘어난 거예요.","easy":"큰 식당(MoE 모델)에 요리사가 수십 명 있어도, 주문마다 그 요리를 잘하는 몇 명만 불을 켜요. 그래서 식당은 커도 주문 하나 처리하는 비용은 작은 식당 수준으로 낮출 수 있어요.","prac":["사내 AI 도입 검토서에 \"외부 API로 쓸지, 우리 서버에서 오픈 웨이트로 돌릴지\" 비교 칸을 두세요. 데이터가 밖으로 나가지 않는 대신 서버 비용과 운영 인력이 들어요.","오픈 웨이트라도 라이선스 조건은 꼭 확인하세요. Mistral 5도 큰 회사나 호스팅 업체에는 조건이 붙어요.","프리뷰 모델은 성능과 가격이 바뀔 수 있으니, 정식 서비스에 바로 넣기보다 내부 시험부터 하세요."],"talk":"\"이 모델을 우리 서버에서 돌리면 GPU가 몇 장 필요하고, API로 쓸 때랑 한 달 비용이 얼마나 차이 나요?\"","concept":{"t":"오픈 웨이트와 오픈소스는 같은 말일까?","b":"오픈 웨이트는 학습이 끝난 모델 파일(가중치)을 공개해 누구나 내려받아 돌릴 수 있게 한 거예요. 하지만 어떤 데이터로 어떻게 학습했는지까지 다 공개하는 건 아니고, 사용 조건이 붙기도 해요. 그래서 전부 공개하는 오픈소스와는 구분해서 불러요."},"react":"IT 매체 The Next Web은 Flash가 훨씬 큰 중국 모델과 맞먹는다고 전하면서, DeepSeek 최신 모델의 같은 지수 점수는 40.6이라고 덧붙였어요. Mistral은 위험한 사이버 공격 요청을 다른 오픈 모델보다 더 많이 거절한다고 했고, 외부 레드팀 결과는 1월 초에 나온다고 보도됐어요.","note":"성능 수치 대부분은 Mistral 자체 발표 기준입니다. 라이선스의 무료 사용 기준(매출 기준 등)은 공식 발표에 숫자로 나와 있지 않습니다. 100만 토큰 문맥 길이는 The Next Web 보도에만 있고 공식 발표문에는 없어 본문에서 뺐습니다.","src":[["Mistral 공식 발표","https://mistral.ai/news/mistral-5/"],["The Next Web","https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia"]]},
+{"id":"accord-1219","tag":"AI · 정책","hot":3,"lv":"쉬움","fig":"8곳","figL":"백악관 AI 안전 협약에 이름을 올린 회사 수 (9월 6곳 + 이번에 아마존·마이크로소프트)","title":"아마존·마이크로소프트도 백악관 AI 안전 협약에 합류","sum":["트럼프 미국 대통령이 12월 16일(미국 시간) 아마존과 마이크로소프트의 백악관 AI 안전 협약 합류를 승인했다고 SNS에 밝혔어요. 트럼프 대통령은 이 협약을 \"초지능에 관한 역사적 백악관 협약\"이라고 불렀어요. 9월 29일 구글, Anthropic, 메타, OpenAI, 엔비디아, 스페이스X AI 부문(일론 머스크 서명) 여섯 곳이 먼저 서명했어요.","협약은 최첨단 AI를 만드는 회사에 학습과 배포 과정에서 위험을 감시하고, 문제를 다룰 내부 안전팀을 꾸리고, 외부 감사인을 들이고, 이사회 위원회가 감독하도록 요구해요. 백악관은 12월 3일 먼저 서명한 회사들이 12월 31일까지 내부 통제 계획을 공개하고, 1월 31일까지 최소 기준을 갖추기로 했다고 밝혔어요.","CNBC는 이를 \"자발적\" 협약이라고 표현했고, 트럼프 대통령은 \"도덕적 구속력\"이 있다고 말했어요. 어기면 어떤 제재가 있는지는 보도되지 않았어요. 아마존은 업계 단체(프런티어 모델 포럼)를 통해 다른 서명사와 안전 기준을 만들겠다고 했고, 마이크로소프트의 브래드 스미스 사장은 협약을 이행하겠다고 밝혔어요."],"why":"어제(7호) 다룬 4개 주 소송이 \"법원이 AI 회사를 감독하자\"는 쪽이라면, 이건 정부와 회사가 약속으로 푸는 [[자율 규제]] 쪽이에요. 같은 주에 두 방향이 동시에 움직이고 있어요. 우리가 쓰는 AI 회사가 감사와 안전 점검 일정을 공개적으로 약속했다는 건, 고객 입장에서 확인해 볼 자료가 늘어난다는 뜻이기도 해요.","easy":"학교가 교칙(법)을 새로 만드는 대신, 반 대표들이 \"우리 반은 스스로 이렇게 하겠습니다\" 하고 선서한 것과 비슷해요. 지키면 좋지만, 어겼을 때 벌점이 있는지는 아직 분명하지 않아요.","prac":["AI 공급사를 고를 때 \"내부 안전팀, 외부 감사, 공개된 통제 계획\"이 있는지를 확인 항목에 넣으세요. 이번 협약 서명사는 12월 31일까지 계획을 공개하기로 했어요.","우리 회사 AI 기능에도 담당자와 점검 주기를 정해 두세요. 큰 회사들이 요구받는 것(감시, 담당 팀, 외부 점검)을 작은 규모로 따라 할 수 있어요.","정책 뉴스를 볼 때는 법(강제), 소송(법원 판단), 협약(자발적 약속)을 구분해서 읽으세요. 영향력과 속도가 달라요."],"talk":"\"우리가 쓰는 AI 회사, 외부 감사나 안전 점검 결과를 공개해요? 계약서에 그걸 받아 볼 수 있게 넣을 수 있을까요?\"","concept":{"t":"자율 규제","b":"정부가 법으로 강제하는 대신, 업계나 회사가 스스로 기준을 정하고 지키겠다고 약속하는 방식이에요. 빠르게 움직일 수 있고 기술 변화에 맞추기 쉽지만, 어겼을 때 제재가 약하다는 비판을 자주 받아요."},"react":"마이크로소프트의 브래드 스미스 사장은 12월 8일 의회에 2027년 상반기 안에 AI 안전법을 만들어 달라고 요청하며, 너무 위험한 모델은 정부가 출시를 늦출 수 있게 하자고 제안했어요(12월 15일 자 4호에서 다룬 \"뉴럴리즈\" 경고 글과 같은 맥락이에요). 협약만으로는 부족하고 정부 시험이 함께 있어야 한다는 입장이에요.","note":"협약 내용, 일정, 서명사 목록은 12월 17일 자 CNBC 보도 기준입니다(백악관 원문은 직접 확인하지 못함). 아마존·마이크로소프트가 12월 3일에 발표된 일정을 똑같이 따를지는 밝혀지지 않았습니다.","src":[["CNBC","https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"],["CNBC (9월 29일 서명)","https://www.cnbc.com/2026/09/29/tech-white-house-ai-lunch-trump.html"]]},
+{"id":"micron-1219","tag":"하드웨어 · 반도체","hot":3,"lv":"보통","fig":"85억 달러","figL":"애플이 마이크론 미국 공장의 메모리를 사기로 약속한 금액","title":"애플, 마이크론과 85억 달러 메모리 계약… \"소비자용 메모리는 여전히 부족\"","sum":["애플과 미국 반도체 회사 마이크론이 12월 16일 약 85억 달러 규모의 계약을 발표했어요. 애플이 마이크론의 미국 버지니아주 머내서스 공장에서 [[메모리 반도체]]를 사기로 약속하고, 두 회사가 애플 자체 5G 통신 칩(모뎀)에 들어갈 메모리를 함께 개발해요.","이 공장은 미국에서 처음으로 스마트폰용 저전력 메모리(LPDDR5X)를 만들게 돼요. 생산은 2028년에 시작해 2030년 이후까지 이어질 예정이에요. 마이크론은 이 공장에 10억 달러 넘게 더 투자해 버지니아 투자 총액이 35억 달러를 넘고, 3,100개 넘는 일자리를 뒷받침한다고 밝혔어요.","애플의 존 터너스 CEO는 소비자 제품용 메모리 공급이 여전히 빠듯하다고 언급했고, 마이크론도 수요가 공급을 계속 넘어서고 있다고 밝혔어요. 애플은 2025년 아이폰 16e부터 퀄컴 모뎀을 자체 칩으로 차츰 바꾸고 있어요. 이번 계약은 그 부품을 미국에서 확보하는 흐름으로 볼 수 있어요."],"why":"AI 열풍으로 메모리가 귀해지면서, 큰 회사들은 몇 년 치 물량을 미리 계약해 두고 있어요. 애플 같은 회사도 \"부족하다\"고 말할 정도라면, 기기 가격이나 출시 일정, 사내 서버 증설 비용에도 영향이 올 수 있어요. 부품 하나를 어디서 사느냐가 국가 정책과 회사 전략이 된 [[공급망]] 이야기예요.","easy":"인기 많은 재료가 동나자, 큰 빵집이 농장과 \"앞으로 몇 년 동안 이 밀은 우리가 다 살게, 대신 우리 동네에 밭을 넓혀 줘\" 하고 계약한 셈이에요. 작은 빵집은 남은 밀을 더 비싸게 사야 할 수도 있죠.","prac":["내년 하드웨어나 서버 예산을 짤 때 메모리 가격 상승 가능성을 여유분으로 넣어 두세요. 큰 회사도 공급이 빠듯하다고 말하는 상황이에요.","기기 출시나 대량 구매 일정이 있다면 부품 수급 위험을 일정표에 리스크로 적어 두세요.","우리 서비스가 특정 부품이나 공급사 하나에 기대고 있다면, 대체 공급처가 있는지 확인하세요. 애플이 자체 칩과 미국 생산을 늘리는 것도 부품을 안정적으로 확보하려는 흐름으로 볼 수 있어요."],"talk":"\"메모리 가격이 계속 오르면 내년 서버 증설 비용이 얼마나 달라져요? 클라우드로 쓰는 것과 비교하면요?\"","concept":{"t":"공급망","b":"원재료부터 부품, 조립, 배송까지 제품 하나가 고객에게 가기까지 거치는 회사와 단계의 연결이에요. 한 단계만 막혀도 전체가 늦어지기 때문에, 요즘은 가격뿐 아니라 어느 나라에서 만드는지, 대체할 곳이 있는지도 중요하게 따져요."},"react":"MacRumors는 이번 계약이 애플의 미국 제조 프로그램(6,000억 달러 투자 약속의 일부)에 마이크론을 새로 더한 것이라고 전했어요. 공식 발표에서 마이크론의 산자이 메로트라 CEO는 미국 기술의 결정적인 순간이라고 표현했어요.","note":"85억 달러는 애플이 밝힌 직접 구매 약속 금액이며, 85억 달러 전부가 모뎀용 메모리인지는 공식 발표에 나와 있지 않습니다. 기기 가격 영향은 발표에 언급되지 않았고, 본문의 가격 관련 내용은 일반적인 전망입니다.","src":[["Apple 뉴스룸","https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/"],["MacRumors","https://www.macrumors.com/2026/12/16/apple-strikes-us-memory-deal/"]]}
+];
+
+const TOOL={"name":"Perplexity 프로젝트 (리서치 모음집)","sub":"Perplexity는 질문하면 웹을 찾아 답을 정리해 주는 AI 검색 서비스예요. \"프로젝트\" 기능을 쓰면 한 주제에 관한 검색 기록, 파일, 지시문을 한곳에 모아 두고 이어서 조사할 수 있어요. 경쟁사 조사나 트렌드 리서치를 쌓아 두기 좋아요.","steps":["perplexity.ai에 가입하세요. 요금제마다 쓸 수 있는 기능과 횟수가 다르니, 공식 요금 안내에서 먼저 확인하세요.","\"경쟁사 온보딩 조사\"처럼 주제별로 프로젝트를 만들고, \"답은 표로, 출시일과 가격은 꼭 포함\"처럼 지시문을 적어 두세요. 관련 자료 파일도 함께 올려 두면 이후 질문에 참고해요.","프로젝트는 처음에 나만 볼 수 있어요. 기본적으로 본인 외에 5명까지 초대할 수 있으니(보기 전용 포함) 팀원과 나눠 보세요. AI 답은 틀릴 수 있으니 중요한 숫자는 원문을 열어 확인하고, 회사 기밀 파일은 올리기 전에 보안 정책부터 확인하세요."],"trend":"오늘 헤드라인처럼 AI가 내 자료를 어디까지 보는지가 화두예요. 프로젝트는 처음 만들면 나만 볼 수 있는 비공개 상태라, 공유 범위를 직접 정할 수 있어요.","src":["Perplexity 도움말: 프로젝트","https://www.perplexity.ai/help-center/en/articles/10352961-what-are-projects"]};
+
+const YT=[["12/18","Matt Wolfe: 이번 주에 쏟아진 새 AI 총정리","Matt Wolfe가 이번 주 쏟아진 AI 출시 소식을 한 번에 정리한 주간 영상 (영어)","https://www.youtube.com/watch?v=shv234jzvXY"],
+["12/18","Fireship: 컴퓨터가 숫자 세는 법을 배울 시간, 11년 남았다","Fireship이 2038년이 되면 32비트 컴퓨터의 시간 계산이 넘쳐 1901년으로 돌아가는 \"2038년 문제\"와 그 기원을 설명한 영상. 오래된 시스템이 왜 위험한지 감 잡기 좋아요 (영어)","https://www.youtube.com/watch?v=I0wufgGa6VI"],
+["12/16","Matt Wolfe: ChatGPT가 내 컴퓨터 쓰는 법을 바꿨다","Matt Wolfe가 OpenAI Skydive로 컴퓨터 조작을 직접 시켜 본 체험 영상. 오늘 헤드라인의 \"화면 보는 AI 비서\"가 실제로 어떤지 볼 수 있어요 (영어)","https://www.youtube.com/watch?v=LMPo_oh-T1U"],
+["12/16","MKBHD: 2026 스마트폰 어워드","MKBHD가 올해 최고·최악의 스마트폰을 부문별로 뽑은 연례 영상 (영어)","https://www.youtube.com/watch?v=FKPw0JcmFrE"]];
+
+const EPS=[
+{n:1,t:'웹/앱은 어떻게 동작할까?',d:'클라이언트와 서버, 주소를 누르면 생기는 일',ok:true},
+{n:2,t:'프론트엔드와 백엔드, 누가 뭘 하나',d:'화면 담당과 처리 담당의 경계',ok:true},
+{n:3,t:'API: 서비스끼리 대화하는 법',d:'"API 열려 있어요?"의 진짜 의미',ok:true},
+{n:4,t:'데이터베이스',d:'기획서의 목록과 상세는 실제로 어떻게 저장될까',ok:true},
+{n:5,t:'배포, 서버, 클라우드',d:'"오늘은 배포 못 해요"가 무슨 뜻일까',ok:true},
+{n:6,t:'Git과 협업 방식',d:'브랜치, PR, 코드리뷰',ok:true},
+{n:7,t:'개발 공수 산정은 왜 어려울까',d:'"이거 금방 되죠?"가 위험한 이유',ok:true},
+{n:8,t:'AI 서비스의 구조',d:'프롬프트, RAG, 에이전트',ok:true},
+{n:9,t:'QA와 테스트',d:'좋은 버그 리포트 쓰는 법',ok:true},
+{n:10,t:'로그인과 권한: 보안 기초',d:'인증과 인가는 뭐가 다를까',ok:true},
+{n:11,t:'속도와 성능',d:'"페이지가 느려요"를 진단하는 법',ok:true},
+{n:12,t:'앱 출시 과정',d:'앱스토어 심사와 업데이트',ok:true},
+{n:13,t:'데이터와 로그',d:'지표는 어떻게 쌓일까'}];
+
+const G={
+"종단간 암호화":"보내는 사람 기기에서 잠근 메시지를 받는 사람 기기에서만 열 수 있게 하는 방식. 중간 서버도 못 읽지만, 기기 안에서 화면에 뜬 내용은 이 방식으로 지킬 수 없어요.",
+"운영체제":"iOS, 안드로이드, 윈도우처럼 기기와 앱 사이에서 화면, 저장 공간, 권한을 관리하는 기본 소프트웨어. 앱들의 바탕에서 화면과 권한을 관리하기 때문에, 원하면 모든 앱의 화면에 접근할 수 있는 위치에 있어요.",
+"MoE":"Mixture of Experts(전문가 혼합). 모델 안에 여러 전문가 묶음을 두고 단어 조각(토큰)마다 일부 전문가만 골라 계산하는 구조. 모델 전체는 커도 계산 비용은 작아져요.",
+"메모리 반도체":"데이터를 저장하는 반도체. 전원이 켜져 있는 동안 빠르게 쓰고 읽는 D램과, 꺼도 남는 낸드플래시가 대표적이에요. AI 서버가 많이 쓰면서 귀해졌어요.",
+"공급망":"원재료부터 부품, 조립, 배송까지 제품이 고객에게 가기까지 거치는 회사와 단계의 연결. 한 곳만 막혀도 전체가 늦어져요.",
+"자율 규제":"법으로 강제하는 대신 업계나 회사가 스스로 기준을 정하고 지키겠다고 약속하는 방식. 빠르지만 어겼을 때 제재가 약하다는 비판을 받기도 해요.",
+"프런티어 모델":"가장 앞선 성능을 내는 최첨단 AI 모델. 새 능력이 큰 만큼 예상 못 한 위험도 클 수 있어서 AI 규제 논의의 중심에 있어요.",
+"가처분":"재판 결과가 나오기 전에 피해를 막으려고 법원이 우선 어떤 행동을 멈추게 하는 임시 조치. 미국의 예비적 금지명령(preliminary injunction)이 비슷한 제도예요.",
+"AI 노출도":"어떤 직업의 업무 가운데 AI가 할 수 있거나 실제로 쓰이는 일의 비중. 높다고 곧 일자리가 사라진다는 뜻은 아니에요.",
+"생성형 AI":"글, 그림, 소리, 영상처럼 없던 것을 새로 만들어 내는 AI. 이미 있는 것을 분류하거나 골라내는 AI와 구분해요.",
+"벤더 종속":"특정 회사 제품에 깊이 묶여서 그 회사가 가격이나 조건을 바꿔도 다른 것으로 옮기기 어려운 상태. 록인(lock-in)이라고도 해요.",
+"스크래핑":"프로그램이 웹페이지를 자동으로 열어 필요한 내용을 뽑아 오는 것. 공식 API가 아니라서 상대가 막거나 화면 구조가 바뀌면 멈출 수 있어요.",
+"빌드":"개발한 코드를 실제로 실행하거나 설치할 수 있는 형태로 묶은 결과물. 앱에서는 스토어에 올리는 앱 파일을 말해요.",
+"베타 테스트":"정식 출시 전에 일부 사용자에게 먼저 써 보게 해서 문제를 찾는 시험. 애플은 TestFlight, 구글은 Play Console의 테스트 트랙을 써요.",
+"앱 심사":"애플 앱스토어와 구글 플레이가 앱을 내보내기 전에 규칙을 지키는지 검토하는 과정. 거절되면 고쳐서 다시 제출해야 해요.",
+"단계적 출시":"새 버전을 처음엔 일부 사용자에게만 내보내고 문제가 없으면 점점 넓히는 방식. 문제가 생기면 중간에 멈출 수 있어요. 애플은 자동 업데이트 대상을 7일에 걸쳐 늘리는 방식이라, 직접 업데이트하는 사람은 바로 받을 수 있어요.",
+"강제 업데이트":"옛 버전 앱을 열면 \"업데이트해야 쓸 수 있어요\" 화면을 띄워 새 버전 설치를 요구하는 것. 보안 문제처럼 꼭 필요한 경우에 써요.",
+"펌웨어":"TV, 공유기, 이어폰 같은 기기 안에 들어가 기기를 움직이는 소프트웨어. 업데이트하면 기기를 바꾸지 않아도 기능이 고쳐지거나 달라질 수 있어요.",
+"굿하트의 법칙":"어떤 지표가 목표가 되면 좋은 지표 구실을 못 하게 된다는 말. 숫자를 올리는 데만 매달리면 원래 이루려던 것과 멀어질 수 있다는 뜻이에요.",
+"공격 표면":"해커가 밖에서 건드려 볼 수 있는 모든 지점. 로그인 화면, API, 잊힌 시험용 서버까지 포함돼요. 안 쓰는 것을 닫으면 줄어들어요.",
+"엔드투엔드 학습":"입력부터 최종 결과까지를 AI 모델 하나가 한 번에 배우는 방식. 단계를 나눠 규칙을 적어 주지 않아도 되지만, 왜 그런 결과가 나왔는지 설명하기는 더 어려워요. 메신저의 \"종단 간(엔드투엔드) 암호화\"와는 다른 말이에요.",
+"풀 듀플렉스":"양쪽이 동시에 보내고 받을 수 있는 방식. 전화처럼 둘이 함께 말해도 서로 들려요. 음성 AI에서는 말하면서 동시에 듣는 능력을 뜻해요.",
+"트래픽":"서비스로 들어오는 방문과 요청의 양. 한꺼번에 몰려 서버가 감당할 수 있는 양을 넘으면 느려지거나 오류가 나요.",
+"샌드박스":"앱이나 프로그램을 울타리 안에 가둬 다른 앱의 파일이나 시스템을 함부로 건드리지 못하게 하는 안전장치. 실제 서비스에 영향을 주지 않는 시험용 공간을 뜻하기도 해요.",
+"제로데이":"만든 회사가 아직 고치지 못한 보안 약점. 막을 업데이트가 나오기 전이라 \"대비할 날이 0일\"이라는 뜻에서 나온 말이에요.",
+"MCP":"AI가 외부 서비스의 정보와 기능을 쓰는 방법을 정한 공개 규격(Model Context Protocol). 여러 AI를 같은 방식으로 연결할 수 있어 \"AI용 USB-C\"에 자주 비유해요.",
+"병목":"전체 속도를 늦추는 가장 막힌 구간. 병의 좁은 목처럼, 다른 곳을 아무리 넓혀도 여기가 그대로면 전체는 빨라지지 않아요.",
+"CDN":"이미지나 영상 같은 파일을 세계 여러 곳의 서버에 복사해 두고, 사용자와 가까운 곳에서 보내 주는 서비스.",
+"지연 로딩":"화면에 당장 보이지 않는 이미지나 내용은 나중에, 필요해질 때 불러오는 방법. 첫 화면이 빨리 떠요. 영어로 lazy loading.",
+'암호화':'정보를 정해진 열쇠가 있는 사람만 읽을 수 있게 바꾸는 것. 주소창 자물쇠(HTTPS)가 대표적이에요.',
+'양자내성암호':'양자컴퓨터나 새로운 수학 공격에도 버티도록 설계한 차세대 암호 방식. 영어로 PQC라고 불러요.',
+'오픈 웨이트':'학습된 AI 모델의 숫자 묶음(가중치)을 공개해서 누구나 내려받아 쓸 수 있게 한 모델.',
+'파라미터':'AI 모델이 학습하며 조정하는 숫자 하나하나. 많을수록 대체로 똑똑하지만 더 큰 컴퓨터가 필요해요.',
+'AI 에이전트':'질문에 답하는 데서 그치지 않고, 여러 단계의 작업을 스스로 계획하고 툴을 써서 끝까지 해내는 AI.',
+'오픈소스':'소스 코드를 공개해서 누구나 보고, 고치고, 다시 쓸 수 있게 한 소프트웨어.',
+'봇':'사람 대신 정해진 행동을 자동으로 반복하는 프로그램.',
+'허수 지표':'숫자는 커 보이지만 실제 성과와는 관계가 약한 지표. 좋아요 수, 누적 가입자 수 등. 영어로 vanity metric.',
+'스트리밍':'결과를 다 만든 뒤 한 번에 보내지 않고, 만들어지는 대로 조금씩 흘려 보내는 방식.',
+'레이턴시':'요청을 보내고 첫 반응이 오기까지 걸리는 시간. "레이턴시가 높다"는 "느리다"는 뜻.',
+'클라이언트':'서비스를 요청하는 쪽. 사용자의 브라우저나 앱이 여기에 해당해요.',
+'서버':'요청을 받아 처리하고 결과를 돌려주는 컴퓨터(또는 프로그램).',
+'API':'프로그램끼리 정해진 방식으로 요청하고 응답하는 약속. 식당의 주문서와 비슷해요.',
+'DNS':'사람이 읽는 주소(example.com)를 컴퓨터가 쓰는 숫자 주소(IP)로 바꿔 주는 인터넷의 전화번호부.',
+'HTTPS':'브라우저와 서버 사이의 대화를 암호화해서 주고받는 규칙. 주소창 자물쇠 아이콘으로 표시돼요.',
+'데이터베이스':'서비스의 정보를 체계적으로 저장하고 꺼내 쓰는 창고. 줄여서 DB.',
+'프론트엔드':'사용자가 보고 만지는 화면 부분, 또는 그 부분을 만드는 일.',
+'백엔드':'화면 뒤에서 데이터를 처리하고 저장하는 부분, 또는 그 부분을 만드는 일.',
+'JSON':'프로그램끼리 데이터를 주고받을 때 가장 많이 쓰는 글 형식. {"이름":"김기획"}처럼 생겼어요.',
+'엔드포인트':'API에서 요청을 보내는 주소. 예: /orders는 주문 관련 요청을 받는 곳.',
+'테이블':'데이터베이스에서 정보를 행과 열로 정리한 표. 엑셀 시트와 비슷해요.',
+'SQL':'데이터베이스에 원하는 정보를 묻고 꺼내는 언어.',
+'배포':'만든 코드를 실제 사용자가 쓰는 환경에 올리는 일.',
+'스테이징':'실서비스와 똑같이 꾸민 연습용 환경. 배포 전에 여기서 먼저 확인해요.',
+'클라우드':'서버 컴퓨터를 직접 사지 않고 필요한 만큼 빌려 쓰는 방식. AWS, 구글 클라우드, Azure 등.',
+'정적 사이트':'만들어 둔 파일을 그대로 보여주기만 하는 사이트. 데이터베이스가 필요 없어요.',
+'Git':'파일의 변경 이력을 기록하고 되돌릴 수 있게 해 주는 도구.',
+'브랜치':'본선 코드에서 갈라져 나온 작업 공간. 다른 사람 작업과 섞이지 않게 따로 일할 수 있어요.',
+'PR':'Pull Request. 내 브랜치의 변경을 본선에 합쳐 달라는 요청.',
+'코드리뷰':'동료 개발자가 변경된 코드를 읽고 문제나 개선점을 짚어 주는 과정.',
+'공수':'일을 끝내는 데 드는 노력의 양. 보통 사람 수 × 시간으로 표현해요.',
+'스프린트':'1~2주처럼 짧게 정한 개발 주기. 그 안에 끝낼 일을 정하고 반복해요.',
+'기술 부채':'빨리 만들려고 미뤄 둔 정리 작업이 쌓여, 나중에 개발을 느리게 만드는 것.',
+'MVP':'최소 기능 제품. 핵심 가치만 담아 빠르게 내놓는 첫 버전.',
+'프롬프트':'AI에게 주는 지시문이나 질문.',
+'토큰':'AI가 글을 처리하는 조각 단위. 요금과 입력 길이 제한의 기준이 돼요.',
+'할루시네이션':'AI가 사실이 아닌 내용을 그럴듯하게 지어내는 현상.',
+'RAG':'검색 증강 생성. 질문과 관련된 문서를 먼저 찾아 AI에게 함께 넣어 주는 방식.',
+'QA':'품질 보증. 출시 전에 기능이 기획대로 동작하는지 확인하고 버그를 찾는 일.',
+'버그':'프로그램이 의도와 다르게 동작하는 오류.',
+'회귀 테스트':'무언가를 고친 뒤, 기존에 잘 되던 기능이 망가지지 않았는지 다시 확인하는 테스트.',
+'엣지 케이스':'드물지만 일어날 수 있는 예외 상황. 데이터 0개, 아주 긴 입력, 네트워크 끊김 등.',
+'멀티모달':'글, 이미지, 소리, 영상처럼 여러 형태의 정보를 한 모델이 함께 이해하는 것.',
+'벤치마크':'AI나 프로그램의 성능을 비교하려고 정해 둔 시험 문제 모음과 그 점수.',
+'프롬프트 인젝션':'AI가 읽는 웹페이지나 문서 속에 몰래 지시문을 숨겨, AI가 사용자의 뜻과 다르게 행동하게 만드는 것.',
+'셀프 호스팅':'남의 클라우드 서비스를 쓰는 대신, 같은 소프트웨어를 우리 회사 서버에 직접 설치해 운영하는 것.',
+'API 키':'다른 서비스의 API를 쓸 때 내미는 비밀 출입증 문자열. 새어 나가면 남이 우리 이름으로 쓰고 요금도 우리에게 청구돼요.',
+'형식 검증':'증명이나 프로그램이 맞는지를 컴퓨터가 정해진 규칙대로 한 단계씩 확인하는 방법. 수학에서는 Lean 같은 도구를 써요.',
+'피어 리뷰':'동료 심사. 논문을 학술지에 싣기 전에 같은 분야 전문가들이 내용을 검토하는 과정.',
+'폼팩터':'기기의 생김새, 크기, 쓰는 방식을 묶어 부르는 말. 스마트폰, 워치, 스마트 스피커는 서로 다른 폼팩터예요.',
+'기본값':'사용자가 따로 바꾸지 않았을 때 처음부터 적용되는 설정. 대부분의 사용자는 기본값을 그대로 써요.',
+'옵트인':'기본으로 꺼져 있고 사용자가 원할 때 직접 켜는 방식. 반대로 기본으로 켜져 있고 원하면 끄는 방식은 옵트아웃.',
+'개인 키':'암호화폐 지갑이나 전자 서명에서 주인만 가지고 있는 비밀 열쇠. 이게 새면 누구나 주인처럼 돈을 옮길 수 있어요.',
+'난수':'규칙 없이 무작위로 만든 숫자. 보안에서는 남이 예측할 수 없어야 안전해요.',
+'업스케일링':'작은 이미지나 영상을 더 큰 해상도로 키우는 기술. AI 업스케일러는 빈 부분을 그럴듯한 디테일로 채워요.',
+'인증':'"당신이 누구인지" 확인하는 것. 로그인, 지문 인식 등. 영어로 Authentication.',
+'인가':'인증된 사용자가 "무엇을 해도 되는지" 권한을 확인하는 것. 영어로 Authorization.',
+'세션':'로그인한 뒤 매번 다시 로그인하지 않도록 서버가 "이 사람은 로그인 상태"라고 기억해 두는 정보.',
+'OAuth':'비밀번호를 넘기지 않고, 다른 서비스(구글 등)에 있는 내 정보에 앱이 정해진 범위만 접근하도록 허락하는 표준 인가 방식. 소셜 로그인은 보통 이 위에 OpenID Connect를 더해 구현해요.',
+'2단계 인증':'비밀번호에 더해 문자 코드나 인증 앱처럼 다른 수단으로 한 번 더 본인을 확인하는 방식.',
+'파운데이션 모델':'아주 많은 데이터로 미리 학습해 여러 일에 두루 쓸 수 있게 만든 바탕 AI 모델. 회사들은 이 위에 자기 서비스 기능을 얹어요.',
+'컴퓨터 유즈':'AI가 화면을 보고 마우스와 키보드를 직접 움직여 사람처럼 프로그램을 다루는 기능. API가 없는 시스템도 다룰 수 있지만 권한 관리가 중요해요.',
+'뉴럴리즈':'AI끼리 주고받는 숫자 신호나 사람이 읽기 어려운 AI의 생각 과정을 가리키는 말. AI끼리 이런 방식으로 소통하면 사람이 점검하기 어려워요.',
+'감사 로그':'누가(또는 어떤 AI가) 언제 무엇을 했는지 나중에 확인할 수 있게 남기는 기록. 사고가 났을 때 원인을 찾는 근거가 돼요.',
+'킬 스위치':'문제가 생겼을 때 시스템이나 AI의 동작을 즉시 멈추는 장치나 버튼. 누가 누를 수 있는지도 함께 정해야 해요.',
+'캐시':'한 번 계산하거나 가져온 결과를 임시 저장해 두었다가 다시 쓰는 방법. 빠르고 싸지만 최신 내용이 늦게 반영될 수 있어요.',
+'데이터 라벨링':'AI가 배울 자료에 정답이나 평가를 붙이는 일. 요즘은 전문가가 어려운 문제와 모범 답안을 직접 만들기도 해요.',
+'증류':'큰 AI 모델의 답을 많이 모아 다른(보통 더 작은) 모델을 가르치는 방법. 남의 모델 답을 허락 없이 쓰면 약관 위반이 될 수 있어요.'};
+
+const TR=[["\"그건 운영체제 쪽 권한이라 앱만으로는 못 막아요.\"","앱 안에서 할 수 있는 보호에는 한계가 있고, 화면 캡처나 AI 비서처럼 운영체제가 쥔 기능은 애플·구글이 열어 준 설정 안에서만 막을 수 있다는 뜻. 어떤 부분까지 막을 수 있는지 플랫폼별로 정리해 달라고 하면 좋아요."],["\"그건 심사 기간을 잡아야 해요.\"","앱은 고쳐도 애플·구글의 검토를 통과해야 사용자에게 나간다는 뜻. 출시일을 정할 때 심사와 거절 뒤 재심사 시간을 일정에 미리 넣어 달라는 말이에요."],["\"제 자리에선 잘 되는데요.\"","개발자 컴퓨터와 실제 서비스 환경이 달라서 문제가 다시 나타나지 않는다는 뜻. 어떤 기기와 브라우저에서, 어떤 계정으로, 몇 시쯤 생겼는지 화면 캡처와 함께 주면 원인을 훨씬 빨리 찾아요."],["\"병목부터 찾아볼게요.\"","느린 원인을 짐작으로 고치지 않고, 구간별로 시간을 재서 가장 막히는 곳을 먼저 찾겠다는 뜻. 어떤 화면이 언제, 어떤 기기에서 느렸는지 알려 주면 훨씬 빨리 찾아요."],['"그거 하드코딩돼 있어요."','값이 설정 화면이나 DB가 아니라 코드에 직접 박혀 있다는 뜻. 바꾸려면 개발자가 코드를 고쳐서 다시 배포해야 해요.'],
+['"API가 안 열려 있어요."','다른 서비스가 그 기능이나 데이터를 외부에서 가져다 쓸 수 있게 공개하지 않았다는 뜻. 기획으로 우회하거나 제휴가 필요할 수 있어요.'],
+['"그건 기술 부채예요."','예전에 빨리 만들려고 대충 처리한 부분이 쌓여서, 지금 새 기능을 만들 때 발목을 잡는다는 뜻. 갚을 시간(리팩터링 일정)을 잡아 달라는 신호예요.'],
+['"엣지 케이스는요?"','드물지만 일어날 수 있는 예외 상황(데이터가 0개, 네트워크 끊김, 아주 긴 이름 등)은 어떻게 처리하냐는 질문. 기획서에 미리 적어 두면 좋아요.'],
+['"이번 스프린트엔 못 넣어요."','정해진 개발 주기(보통 1~2주) 안에 이미 할 일이 꽉 찼다는 뜻. 우선순위를 다시 정하거나 다음 주기로 넘겨야 해요.'],
+['"배포 프리즈 기간이에요."','연말이나 큰 행사 전처럼 장애 위험을 줄이려고 새 버전을 내보내지 않기로 한 기간이에요.'],
+['"키 로테이션 해야 해요."','주기적으로, 또는 비밀번호나 API 키가 새어 나갔을 수 있을 때 기존 키를 없애고 새 키로 바꾼다는 뜻. 바꾸는 동안 그 키로 연결된 기능이 잠깐 멈출 수 있어요.'],
+['"권한은 서버에서도 막아야 해요."','화면에서 버튼만 숨기면 주소나 API를 직접 불러 우회할 수 있으니, 서버가 요청마다 권한을 다시 확인해야 한다는 뜻이에요.'],
+['"그건 캐시에서 읽어 와요."','매번 새로 계산하지 않고 임시 저장해 둔 결과를 다시 쓴다는 뜻. 빠르고 비용도 줄지만, 원본을 바꿔도 화면에 바로 반영되지 않을 수 있어요.']];
+
+/* storage */
+const K='devnote.v1';
+let S={read:{},known:{},ep:{}};
+try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+const app=document.getElementById('app');
+const T=s=>s.replace(/\[\[(.+?)\]\]/g,(m,t)=>`<button class="term" data-t="${t}">${t}</button>`);
+const hot=n=>`<span class="hot" aria-label="화제도 5점 중 ${n}점">화제도&nbsp;${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+const done=id=>S.read[id]?'<span class="done">읽음</span>':'';
+const epDone=()=>Object.keys(S.ep).filter(k=>S.ep[k]).length;
+
+const lock=`<svg viewBox="0 0 400 380" role="img" aria-label="격자 위에 놓인 자물쇠에 빨간 균열이 난 그림">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.6" fill="var(--mut)" opacity=".45"/></pattern>
+<linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--ink)" stop-opacity=".82"/></linearGradient></defs>
+<rect width="400" height="380" fill="url(#g)"/>
+<g stroke="var(--mut)" stroke-width="1" opacity=".35"><path d="M20 300 L380 60M60 360 L380 140M20 220 L300 20"/></g>
+<ellipse cx="205" cy="345" rx="120" ry="12" fill="var(--ink)" opacity=".14"/>
+<path d="M135 170 V120 a65 65 0 0 1 130 0 V170" fill="none" stroke="var(--ink)" stroke-width="26" stroke-linecap="round"/>
+<path d="M135 170 V120 a65 65 0 0 1 60 -64" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+<rect x="95" y="165" width="210" height="170" rx="14" fill="url(#m)"/>
+<rect x="95" y="165" width="210" height="14" rx="7" fill="var(--bg)" opacity=".12"/>
+<circle cx="200" cy="238" r="20" fill="var(--bg)"/><rect x="192" y="248" width="16" height="44" rx="5" fill="var(--bg)"/>
+<path d="M248 165 L232 205 L258 232 L226 268 L250 300 L236 335" fill="none" stroke="var(--red)" stroke-width="7" stroke-linejoin="bevel"/>
+<g fill="var(--red)"><rect x="318" y="96" width="22" height="22"/><rect x="346" y="124" width="14" height="14"/><rect x="60" y="70" width="12" height="12"/></g>
+<text x="318" y="160" font-size="15" font-weight="700" fill="var(--ink)" font-family="Archivo,sans-serif">RSA?</text>
+<text x="40" y="128" font-size="15" font-weight="700" fill="var(--mut)" font-family="Archivo,sans-serif">PQC</text>
+</svg>`;
+
+/* 헤드라인 그림: 그날 키워드가 적힌 개발노트 한 장 */
+function note(){
+ const k=ISSUE.kw.slice(0,4);
+ return `<svg viewBox="0 0 400 380" role="img" aria-label="오늘의 키워드가 적힌 노트 그림">
+<defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.6" fill="var(--mut)" opacity=".45"/></pattern></defs>
+<rect width="400" height="380" fill="url(#g2)"/>
+<ellipse cx="205" cy="352" rx="140" ry="12" fill="var(--ink)" opacity=".14"/>
+<g transform="rotate(-4 200 190)">
+<rect x="70" y="40" width="270" height="300" rx="10" fill="var(--ink)"/>
+<rect x="84" y="54" width="242" height="272" rx="4" fill="var(--bg)"/>
+${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="70" cy="${70+i*36}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`).join("")}
+<text x="104" y="96" font-size="22" font-weight="800" fill="var(--ink)" font-family="Archivo,Noto Sans KR,sans-serif">Vol.${ISSUE.vol}</text>
+<rect x="104" y="108" width="60" height="6" fill="var(--red)"/>
+${k.map((t,i)=>`<rect x="104" y="${134+i*44}" width="14" height="14" fill="${i===0?"var(--red)":"none"}" stroke="var(--ink)" stroke-width="2.5"/><text x="128" y="${146+i*44}" font-size="17" font-weight="700" fill="var(--ink)" font-family="Noto Sans KR,sans-serif">${t.length>14?t.slice(0,13)+"…":t}</text>`).join("")}
+</g>
+<g fill="var(--red)"><rect x="330" y="30" width="22" height="22"/><rect x="356" y="58" width="12" height="12"/><rect x="30" y="300" width="14" height="14"/></g>
+</svg>`;
+}
+
+function home(){
+ const h=A[0],rest=A.slice(1);
+ const read=A.filter(a=>S.read[a.id]).length, ep=epDone();
+ return `<div class="wrap band">
+ <div class="hero">
+  <div>
+   <div class="vol"><b>Vol.${ISSUE.vol}</b><span>${ISSUE.range}</span></div>
+   <div class="kw">${ISSUE.kw.map(k=>`<span>${k}</span>`).join('')}</div>
+   <div class="lbl">${ISSUE.per} 헤드라인 · ${h.tag}</div>
+   <h1>${h.title}</h1>
+   <p>${h.sum[0].replace(/\[\[|\]\]/g,'')}</p>
+   <div class="meta" style="margin-bottom:18px">${hot(h.hot)}<span>난이도 ${h.lv}</span>${done(h.id)}</div>
+   <a class="btn red" href="#a-${h.id}">기사 읽기 →</a>
+  </div>
+  <div class="art">${h.id==='crypto'?lock:note()}</div>
+ </div></div>
+ <div class="wrap">
+  <div class="sec"><h2>${ISSUE.per} 핫이슈</h2><span>${A.length}개 중 ${read}개 읽음</span></div>
+  <ol class="rows">${rest.map(row).join('')}</ol>
+ </div>
+ <div class="inv" style="margin-top:40px"><div class="wrap band"><div class="trio">
+  <div class="box"><div class="lbl">실무 툴 픽</div><h3>${TOOL.name}</h3><p>${TOOL.sub}</p>
+   <ul>${TOOL.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+   <p class="mutd" style="font-size:14px">${TOOL.trend} <a href="${TOOL.src[1]}" target="_blank" rel="noopener">${TOOL.src[0]}</a></p></div>
+  <div class="box"><div class="lbl">유튜버는 뭘 다뤘나</div><h3>${ISSUE.ytTitle}</h3>
+   <ul>${YT.map(y=>`<li><a href="${y[3]}" target="_blank" rel="noopener"><b>${y[1]}</b></a><br><span class="mutd" style="font-size:14px">${y[0]} · ${y[2]}</span></li>`).join('')}</ul>
+   ${ISSUE.ytNote?`<p class="mutd" style="font-size:14px">${ISSUE.ytNote}</p>`:''}</div>
+  <div class="box"><div class="lbl">${ISSUE.per} 개발 상식</div><h3>${LAST().n}화. ${LAST().t}</h3><p>${LAST().d}. 이번 호 기사를 읽기 전에 알아 두면 모든 기사가 더 잘 보여요.</p>
+   <div class="bar"><i style="width:${ep/EPS.length*100}%"></i></div><p class="mutd" style="font-size:14px;margin-top:0">연재 ${EPS.length}화 중 ${ep}화 읽음</p>
+   <a class="btn" href="#ep-${LAST().n}">${LAST().n}화 읽기 →</a></div>
+ </div></div></div>`;
+}
+function row(a){return `<li class="row"><div class="fig"><b>${a.fig}</b><small>${a.figL}</small></div>
+ <div><div class="tag">${a.tag}</div><h3><a href="${a.href||'#a-'+a.id}">${a.title}</a></h3><p>${(a.s||a.sum[0]).replace(/\[\[|\]\]/g,'')}</p>
+ <div class="meta">${hot(a.hot)}<span>난이도 ${a.lv}</span>${done(a.id)}</div></div></li>`}
+
+function article(id){
+ const i=A.findIndex(a=>a.id===id); if(i<0) return home();
+ const a=A[i],terms=[...new Set((a.sum.join()+a.why+a.prac.join()).match(/\[\[(.+?)\]\]/g)||[])].map(t=>t.slice(2,-2));
+ const prev=A[i-1],next=A[i+1];
+ return `<div class="wrap band">
+ <div class="ahead"><a href="#home" style="font-size:14px;color:var(--mut)">← Vol.${ISSUE.vol} 이번 호</a>
+  <div class="tag" style="margin-top:14px">${a.tag}</div><h1>${a.title}</h1>
+  <div class="meta">${hot(a.hot)}<span>난이도 ${a.lv}</span><span><b style="color:var(--ink)">${a.fig}</b> ${a.figL}</span></div></div>
+ <div class="agrid"><article class="body">
+  <section><h2>3줄 요약</h2><ul>${a.sum.map(s=>`<li>${T(s)}</li>`).join('')}</ul></section>
+  <section><h2>왜 지금 화제일까?</h2><p>${T(a.why)}</p></section>
+  <section><h2>쉽게 말하면</h2><p>${a.easy}</p></section>
+  <section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul>${a.prac.map(s=>`<li>${T(s)}</li>`).join('')}</ul></section>
+  <section><h2>개발자랑 대화할 때</h2><div class="talk">${a.talk}</div></section>
+  <section><h2>알고 가면 좋은 개발 개념</h2><div class="concept"><h3 style="font-size:20px;margin-bottom:8px">${a.concept.t}</h3><p>${a.concept.b}</p></div></section>
+  <section><h2>커뮤니티 · 유튜버 반응</h2><p>${a.react}</p></section>
+  <section><p class="note">${a.note}</p></section>
+  <div class="pager">${prev?`<a class="btn ghost" href="#a-${prev.id}">← 이전 기사</a>`:'<span></span>'}${next?`<a class="btn ghost" href="#a-${next.id}">다음 기사 →</a>`:`<a class="btn ghost" href="#home">이번 호로 →</a>`}</div>
+ </article>
+ <aside class="side"><div class="stick">
+  <button class="btn ${S.read[a.id]?'ghost':'red'}" id="rd" data-id="${a.id}">${S.read[a.id]?'읽음 표시 취소':'다 읽었어요'}</button>
+  ${terms.length?`<div><h3>이 글에 나온 용어</h3><div class="chips">${terms.map(t=>`<button class="chip term-chip" data-t="${t}">${t}</button>`).join('')}</div></div>`:''}
+  <div><h3>더 깊이 이해하려면</h3><a href="#ep-${LAST().n}">개발 상식 ${LAST().n}화. ${LAST().t} →</a></div>
+  <div class="src"><h3>원문 · 출처</h3>${a.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('')}</div>
+ </div></aside></div></div>`;
+}
+
+let F='전체';
+/* 지난 기사 누적 목록(최신 호가 앞). 새 호 발행 때 직전 호 기사들을 요약 형태로 맨 앞에 추가 */
+const ARCH=[
+{"id":"states-1218","tag":"AI · 정책","hot":5,"lv":"보통","fig":"4개 주","figL":"최첨단 AI 회사들에 소송을 낸 미국 주의 수 (민주당 2곳, 공화당 2곳)","title":"미국 4개 주, 안전 증명 전까지 최첨단 AI 훈련을 멈추라며 AI 회사들에 소송","s":"미국 로드아일랜드, 뉴멕시코, 켄터키, 뉴햄프셔 네 주의 법무장관이 12월 16일(미국 시간) 로드아일랜드 연방법원에 AI 회사들을 상대로 소송을 냈어요. 민주당 두 명, 공화당 두 명이 함께한 초당적 소송이에요. 피고는 OpenAI, Anthropic, 구글(알파벳), 메타, 스페이스X와 중국의 알리바바, DeepSeek, 문샷 AI, Z.ai예요.","vol":7,"range":"2026년 12월 18일 (금)","href":"/devnote/issues/vol-7.html#a-states-1218"},
+{"id":"jobs-1218","tag":"AI · 일자리","hot":4,"lv":"보통","fig":"20%+","figL":"AI를 많이 쓰는 산업의 시간당 생산량 증가 폭 (2022년 11월 이후, 다른 산업은 3%)","title":"AI가 일자리를 뺏었을까? Anthropic 보고서 \"아직 실업률엔 안 보여요\"","s":"Anthropic이 12월 15일 경제 보고서(Economic Index)를 냈어요. Claude 사용 기록으로 직업마다 AI가 얼마나 쓰이는지(AI 노출도)를 재고, 미국 정부 통계와 견줘 봤어요. 결론은 AI가 지금까지 실업률이나 임금에 눈에 띄는 영향을 주지 않았다는 거예요.","vol":7,"range":"2026년 12월 18일 (금)","href":"/devnote/issues/vol-7.html#a-jobs-1218"},
+{"id":"adobe-1218","tag":"AI · 디자인 툴","hot":4,"lv":"쉬움","fig":"약 1/3","figL":"Lightroom 사용자 가운데 생성형 AI 기능을 쓰는 비율 (Adobe 발표)","title":"포토샵에 \"생성형 AI 끄기\" 설정이 생겼다","s":"Adobe가 12월 16일 Photoshop과 Lightroom에 생성형 AI 기능을 한 번에 끄는 설정을 넣었어요. 환경설정에서 \"생성형 AI 기능 사용\" 체크를 풀면 돼요. Photoshop 28.1, Lightroom Classic 16.1, Lightroom 10.1부터 쓸 수 있고, 처음에는 켜져 있어요.","vol":7,"range":"2026년 12월 18일 (금)","href":"/devnote/issues/vol-7.html#a-adobe-1218"},
+{"id":"cline-1218","tag":"AI · 개발 도구","hot":4,"lv":"보통","fig":"1,500만+","figL":"Cline 누적 다운로드 수 (Replit 발표, 하루 사용자는 10만 명 이상)","title":"AI 코딩 도구 Cline, Replit에 인수… 유료 서비스는 1월 15일에 끝","s":"말로 앱을 만들어 주는 서비스 Replit이 12월 16일 오픈소스 AI 코딩 도우미 Cline을 인수한다고 발표했어요. Cline은 개발자가 쓰는 편집기(VS Code, JetBrains)나 명령창에서 코드를 대신 짜 주는 AI 에이전트로, 다운로드 1,500만 회 이상, 하루 사용자 10만 명 이상이래요. Replit의 네 번째이자 가장 큰 인수예요.","vol":7,"range":"2026년 12월 18일 (금)","href":"/devnote/issues/vol-7.html#a-cline-1218"},
+{"id":"gsearch-1218","tag":"검색 · 서비스","hot":3,"lv":"쉬움","fig":"31번째","figL":"로그인하지 않으면 막힌다고 보고된 구글 검색 결과 순서 (4페이지부터, SEO 도구 회사들 관찰)","title":"구글 검색, 4페이지부터는 로그인하라고? SEO 도구들이 먼저 알렸다","s":"12월 16일부터 구글에 로그인하지 않은 채 검색 결과 4페이지(31번째 결과)부터 열면, \"사람인지 확인하려면 로그인하라\"는 화면이 뜬다는 보고가 나왔어요. 1~3페이지는 그대로 볼 수 있고, 모바일에서는 나타나지 않는다고 해요.","vol":7,"range":"2026년 12월 18일 (금)","href":"/devnote/issues/vol-7.html#a-gsearch-1218"},
+{"id":"rtings-1217","tag":"하드웨어 · 신뢰","hot":5,"lv":"보통","fig":"4개 사","figL":"TV 펌웨어에서 리뷰 매체 RTINGS의 이름이 발견된 회사 수 (LG, 삼성, TCL, 하이센스)","title":"TV가 시험 문제를 알아봤다? 펌웨어에서 나온 리뷰 매체 이름","s":"TV를 직접 사서 재는 리뷰 매체 RTINGS가 12월 14일(미국 시간) 영상을 올렸어요. LG, 삼성, TCL, 하이센스 TV의 펌웨어를 뜯어 봤더니 자기네 이름과 시험 항목이 적혀 있었다는 내용이에요.","vol":6,"range":"2026년 12월 17일 (목)","href":"/devnote/issues/vol-6.html#a-rtings-1217"},
+{"id":"bird-1217","tag":"AI · 서비스","hot":5,"lv":"쉬움","fig":"약 5분","figL":"저녁 재료를 더 싼 것으로 바꿔 장바구니를 다 채우는 데 걸린 시간 (이데일리 첫날 체험)","title":"네이버 AI 비서 \"버드\" 출시, 단골 미용실까지 알아서 찾는다","s":"네이버가 12월 16일 개인용 AI 에이전트 앱 \"버드(Bird)\"를 내놓았어요. 쇼핑, 예약, 지도, 캘린더, 메일을 대화창 하나에서 오가며 대신 처리해 줘요.","vol":6,"range":"2026년 12월 17일 (목)","href":"/devnote/issues/vol-6.html#a-bird-1217"},
+{"id":"aidebt-1217","tag":"보안 · AI","hot":4,"lv":"보통","fig":"5~10%","figL":"AI 공격 도구 ARTEX의 표적 중 실제로 뚫린 비율 추정 (보안 회사 Hunt Intelligence)","title":"미뤄 둔 \"기술 부채\", AI 해커가 한꺼번에 받으러 왔다","s":"미국 보험사 올스테이트가 12월 15일, 몇 주 동안 AI 도구의 공격을 거의 쉬지 않고 받았다고 고객에게 알렸어요. 막는 과정에서 시스템을 차례로 내려야 했고, 고객 응대도 차질을 빚었어요.","vol":6,"range":"2026년 12월 17일 (목)","href":"/devnote/issues/vol-6.html#a-aidebt-1217"},
+{"id":"coppa-1217","tag":"정책 · AI","hot":4,"lv":"쉬움","fig":"10억 달러","figL":"구글이 내기로 합의한 금액, 미국 아동 온라인 개인정보 보호법(COPPA) 위반 사건 중 역대 최대","title":"구글, 어린이 AI \"기본값 켜짐\"에 10억 달러를 낸다","s":"Vol.3에서 다룬 구글 학생 계정 논란과 이어지는 소식이에요. 구글이 12월 16일 미국 연방거래위원회(FTC)에 10억 달러를 내기로 합의했어요. 종전 최고액은 8월 틱톡의 4억 달러였어요.","vol":6,"range":"2026년 12월 17일 (목)","href":"/devnote/issues/vol-6.html#a-coppa-1217"},
+{"id":"openpilot-1217","tag":"모빌리티 · AI","hot":4,"lv":"보통","fig":"335종","figL":"openpilot 1.0을 쓸 수 있는 자동차 모델 수 (26개 브랜드, comma.ai 발표)","title":"타던 차에 다는 운전 보조 AI, 10년 만에 1.0이 됐다","s":"미국 회사 comma.ai가 12월 15일 운전 보조 소프트웨어 openpilot 1.0을 내놓았어요. 현대차를 포함한 26개 브랜드 335개 모델에 기기를 달아 쓰는 오픈소스예요. 소프트웨어는 무료지만 전용 기기 comma four는 999달러예요.","vol":6,"range":"2026년 12월 17일 (목)","href":"/devnote/issues/vol-6.html#a-openpilot-1217"},
+{"id":"duplex-1217","tag":"AI · UX","hot":3,"lv":"쉬움","fig":"88.4%","figL":"끼어들기·맞장구 처리 시험(Full-Duplex-Bench v1.5) 평균 점수 (구글 발표)","title":"\"음음\" 맞장구치고 끼어드는 AI, Gemini Live Duplex 1","s":"구글이 12월 16일 실시간 대화 모델 두 가지를 공개했어요. 그중 Gemini Live Duplex 1은 보고, 듣고, 말하기를 동시에 하는 구글의 첫 풀 듀플렉스 모델이에요.","vol":6,"range":"2026년 12월 17일 (목)","href":"/devnote/issues/vol-6.html#a-duplex-1217"},
+{"id":"skydive-1216","tag":"AI · UX","hot":5,"lv":"쉬움","fig":"약 2분","figL":"컴퓨터 과제 하나를 끝내는 평균 시간 (기존 기능은 약 11분, OpenAI 자체 시험)","title":"말하면 맥이 움직인다, OpenAI \"Skydive\" 공개","s":"OpenAI가 12월 14일(현지 시간) 맥용 ChatGPT 앱에 Skydive를 내놓았어요. 말이나 글로 부탁하면 AI가 내 화면을 보면서 클릭하고, 입력하고, 앱을 오가며 일을 처리하는 컴퓨터 유즈 기능이에요.","vol":5,"range":"2026년 12월 16일 (수)","href":"/devnote/issues/vol-5.html#a-skydive-1216"},
+{"id":"modu-1216","tag":"AI · 정책","hot":5,"lv":"쉬움","fig":"500만 명","figL":"세 회사가 각각 연내 목표로 내건 월간 이용자 수 (일간투데이 보도)","title":"\"모두의 AI\" 첫날 성적표: 쓰기는 쉬웠고, 서버는 버거웠다","s":"어제 소개한 전 국민 무료 AI \"모두의 AI\"가 12월 15일 오전 10시 문을 열자마자 이용자가 몰려, SKT 에이닷올, KT 이음큐브, 카카오 톡톡박사 세 서비스가 모두 한때 차질을 빚었어요.","vol":5,"range":"2026년 12월 16일 (수)","href":"/devnote/issues/vol-5.html#a-modu-1216"},
+{"id":"hotdog-1216","tag":"보안","hot":4,"lv":"보통","fig":"약 5개월","figL":"연구자가 애플에 알린 뒤 약점을 공개하기까지 걸린 시간 (연구자 주장)","title":"아이폰 앱이 다른 앱 파일을 엿본다? 미해결 약점 \"Hotd0g\" 공개","s":"lostfnm이라는 이름으로 활동하는 보안 연구자가 아이폰 앱들 사이의 벽(샌드박스)을 넘을 수 있는 약점을 깃허브에 공개했어요. 아직 고쳐지지 않은 제로데이이고, iOS 15.0부터 27.3 출시 후보판까지 해당한다고 주장해요.","vol":5,"range":"2026년 12월 16일 (수)","href":"/devnote/issues/vol-5.html#a-hotdog-1216"},
+{"id":"whatsapp-1216","tag":"정책 · AI","hot":4,"lv":"보통","fig":"5일","figL":"영국 경쟁당국이 조사를 시작하고 임시 명령을 내리기까지 걸린 날 (12/9→12/14)","title":"\"메신저에 다른 AI도 들여보내라\" 영국, 메타에 임시 명령","s":"영국 경쟁시장청(CMA)이 12월 14일 메타에 임시 조치를 내렸어요. 조사하는 동안 영국 이용자가 WhatsApp에서 다른 회사의 AI 비서와 AI 에이전트를 계속 쓸 수 있게 두라는 내용이에요.","vol":5,"range":"2026년 12월 16일 (수)","href":"/devnote/issues/vol-5.html#a-whatsapp-1216"},
+{"id":"glasses-1216","tag":"하드웨어 · UX","hot":4,"lv":"쉬움","fig":"16종","figL":"공개된 \"인텔리전트 아이웨어\"의 안경·선글라스 디자인 수 (한국경제)","title":"안경 쓰고 카톡 답장, 삼성·구글 AI 안경에 카카오톡이 들어갔다","s":"카카오가 12월 14일, 구글·삼성전자·젠틀몬스터가 함께 만든 AI 안경 \"인텔리전트 아이웨어\"에서 카카오톡 일부 기능을 쓸 수 있다고 발표했어요. 이 안경은 12월 10일 한국과 미국에 출시됐어요.","vol":5,"range":"2026년 12월 16일 (수)","href":"/devnote/issues/vol-5.html#a-glasses-1216"},
+{"id":"nubank-1216","tag":"AI · 핀테크","hot":3,"lv":"보통","fig":"0건","figL":"사용자 승인 없이 AI가 혼자 끝낼 수 있는 결제 수 (누뱅크 안내 기준)","title":"브라질 누뱅크, ChatGPT·Claude에게 내 계좌를 연결한다","s":"브라질 인터넷은행 누뱅크가 \"AI를 위한 누뱅크\"라는 서비스를 예고하고 대기자를 받기 시작했어요. ChatGPT, Claude 같은 AI를 내 계좌에 연결하는 기능이에요. 아직 쓸 수는 없고 \"곧 브라질에서\"라고만 안내돼 있어요.","vol":5,"range":"2026년 12월 16일 (수)","href":"/devnote/issues/vol-5.html#a-nubank-1216"},
+{"id":"aiforall-1215","tag":"AI · 정책","hot":5,"lv":"쉬움","fig":"3개","figL":"\"AI for All\" 이름으로 오늘 함께 문을 연 서비스 수 (SKT·KT·카카오 컨소시엄)","title":"전 국민 무료 AI 비서 \"AI for All\", 오늘 오전 10시 문 열었다","s":"과학기술정보통신부가 12월 14일 오후 서울 광진구에서 출시 행사를 열고, 정부가 이끄는 무료 AI 서비스 \"AI for All\"을 공개했어요. 12월 15일 오전 10시부터 한국에 있는 누구나 무료로 쓸 수 있어요.","vol":4,"range":"2026년 12월 15일 (화)","href":"/devnote/issues/vol-4.html#a-aiforall-1215"},
+{"id":"deepseek-1215","tag":"AI","hot":4,"lv":"보통","fig":"83.3","figL":"DeepSeek V4.1-Flash-1214의 컴퓨터 조작 평가(OSWorld V2.1) 점수, 인터넷 없는 82개 과제 기준","title":"DeepSeek 새 모델, 내 컴퓨터를 대신 만지는 능력이 크게 늘었다","s":"중국 AI 회사 DeepSeek이 12월 14일 DeepSeek-V4.1-Flash-1214 업데이트를 내놓았어요. 웹, 앱, API에 바로 적용됐고 API 호출 방법과 가격은 그대로예요.","vol":4,"range":"2026년 12월 15일 (화)","href":"/devnote/issues/vol-4.html#a-deepseek-1215"},
+{"id":"neuralese-1215","tag":"AI · 안전","hot":4,"lv":"보통","fig":"2027년 상반기","figL":"마이크로소프트가 미국 의회에 AI 안전법 통과를 요청한 시점","title":"\"AI끼리 사람이 못 읽는 말로 대화한다\" 마이크로소프트의 경고","s":"마이크로소프트 브래드 스미스 사장이 12월 8일 공식 블로그와 정책 보고서를 통해, AI 에이전트들이 다른 에이전트를 찾아 협력하고 사람이 이해하지 못하는 언어로 소통하기 시작했다고 경고했어요. 이런 언어를 뉴럴리즈라고 불러요.","vol":4,"range":"2026년 12월 15일 (화)","href":"/devnote/issues/vol-4.html#a-neuralese-1215"},
+{"id":"openrouter-1215","tag":"AI · 데이터","hot":3,"lv":"보통","fig":"79%","figL":"11월 OpenRouter에서 처리한 토큰 중 에이전트형으로 분류된 API 키가 쓴 비율 (2025년 12월 약 19%)","title":"AI를 가장 많이 쓰는 건 이제 사람이 아니라 에이전트","s":"여러 AI 모델을 한곳에서 골라 쓰게 해 주는 서비스 OpenRouter가 \"State of AI 2026\" 보고서를 냈어요. 2025년 12월부터 2026년 11월까지 처리한 3,130조 토큰, 요청 2,090억 건을 분석했어요.","vol":4,"range":"2026년 12월 15일 (화)","href":"/devnote/issues/vol-4.html#a-openrouter-1215"},
+{"id":"mercor-1215","tag":"AI · 비즈니스","hot":3,"lv":"쉬움","fig":"200억 달러","figL":"AI 학습 데이터 회사 Mercor의 기업가치 (보도 기준)","title":"구글, AI 학습 데이터 큰손 Mercor와 작업 멈췄다","s":"Forbes는 12월 11일, 구글이 AI 학습 데이터 회사 Mercor와의 작업을 멈췄다고 소식통 두 명을 인용해 보도했어요. 구글은 Mercor의 가장 큰 고객 중 하나로 알려져 있어요.","vol":4,"range":"2026년 12월 15일 (화)","href":"/devnote/issues/vol-4.html#a-mercor-1215"},
+{"id":"math-1214","tag":"AI · 리서치","hot":5,"lv":"보통","fig":"12편","figL":"OpenAI가 12월 12일 공개한 AI 수학 증명 원고 수","title":"OpenAI, 수학 난제 증명 주장 원고 12편 공개, 진짜 시험은 이제부터","s":"OpenAI가 12월 12일 깃허브 저장소에 AI가 쓴 수학 논문 원고 12편을 올렸어요. 리만 가설을 넓힌 \"확장 리만 가설\"(약 145쪽), abc 추측(82쪽), 샤누엘 추측처럼 오랫동안 풀리지 않은 유명 난제를 증명했다고 주장해요.","vol":3,"range":"2026년 12월 14일 (월)","href":"/devnote/issues/vol-3.html#a-math-1214"},
+{"id":"ive-1214","tag":"하드웨어 · AI","hot":4,"lv":"쉬움","fig":"2027년","figL":"OpenAI 첫 AI 기기를 처음 공개하는 해 (2026년 계획에서 미룸)","title":"OpenAI와 조니 아이브의 첫 AI 기기, 공개가 내년으로 밀렸다","s":"OpenAI가 올해 안에 첫 하드웨어 기기를 공개하지 않겠다고 Fortune에 밝혔어요(12월 11일 보도). 첫 공개는 2027년으로 미뤄졌고, 정확한 날짜와 이유는 밝히지 않았어요.","vol":3,"range":"2026년 12월 14일 (월)","href":"/devnote/issues/vol-3.html#a-ive-1214"},
+{"id":"k12-1214","tag":"정책 · AI","hot":4,"lv":"쉬움","fig":"50곳+","figL":"구글에 학교용 AI 정책을 바꿔 달라고 서한을 보낸 교육 단체 수","title":"\"AI 빼고 검색만 쓰게 해 달라\" 구글 학교 정책에 교육계 50여 곳 반발","s":"11월 3일 미국 초·중·고(K-12) 학생 계정에 대한 구글의 새 정책이 알려져 반발이 일자, 구글은 Gemini, Gemini Notebook, 구글 검색을 기본값으로 꺼 두고 학교가 하나씩 켤 수 있다고 설명했어요.","vol":3,"range":"2026년 12월 14일 (월)","href":"/devnote/issues/vol-3.html#a-k12-1214"},
+{"id":"ledger-1214","tag":"보안","hot":3,"lv":"보통","fig":"22개","figL":"Galaxy Research가 찾은, 12월 1~10일에 비워진 Taproot 주소 수 (합계 1.1 BTC)","title":"하드웨어 지갑 Ledger, 오래된 앱에서 \"열쇠가 새는\" 약점 확인","s":"암호화폐 하드웨어 지갑 회사 Ledger가 12월 11일, 비트코인 앱 2.6.0보다 오래된 버전으로 Taproot(bc1p로 시작하는) 주소에서 여러 번 보내면 개인 키가 드러날 수 있는 약점이 있었다고 확인했어요.","vol":3,"range":"2026년 12월 14일 (월)","href":"/devnote/issues/vol-3.html#a-ledger-1214"},
+{"id":"mj9-1214","tag":"AI · 디자인","hot":3,"lv":"쉬움","fig":"4,096px","figL":"V9 새 업스케일러로 키울 수 있는 최대 크기","title":"Midjourney V9, 프롬프트를 치는 동안 그림이 먼저 그려진다","s":"이미지 생성 AI Midjourney가 12월 9일 새 모델 V9를 내놓고 모든 사용자의 기본 모델로 바꿨어요. 웹과 디스코드에서 쓸 수 있고, 원하면 이전 모델 V8.2로 되돌릴 수 있어요.","vol":3,"range":"2026년 12월 14일 (월)","href":"/devnote/issues/vol-3.html#a-mj9-1214"},
+{"id":"astra-1212","tag":"AI","hot":5,"lv":"쉬움","fig":"3배","figL":"ChatGPT Plus·Pro·Business 이용자의 사용 한도 (이전 모델 대비)","title":"GPT-6.3 Astra 공개, 이제 AI가 영상을 \"보고\" 소리를 \"듣는다\"","s":"OpenAI가 12월 11일(한국 시간 12일) 새 대표 모델 GPT-6.3 Astra를 공개했어요. 이미 글과 이미지를 함께 다루는 멀티모달 모델에, 소리와 움직임을 직접 이해하는 능력이 처음 생겼어요.","vol":2,"range":"2026년 12월 12일 (토)","href":"/devnote/issues/vol-2.html#a-astra-1212"},
+{"id":"gitlab-1212","tag":"AI · 보안","hot":4,"lv":"보통","fig":"12번","figL":"숨은 지시문이 링크한 외부 설명서가 10~11월에 바뀐 횟수","title":"GitLab 페이지에 숨어 있던 \"AI에게 보내는 쪽지\"","s":"한 개발자가 12월 10일 블로그에, GitLab 19.2 버전부터 모든 작업 항목(이슈) 페이지에 사람 눈에는 안 보이는 AI 에이전트용 지시문이 숨어 있다고 폭로했어요.","vol":2,"range":"2026년 12월 12일 (토)","href":"/devnote/issues/vol-2.html#a-gitlab-1212"},
+{"id":"duet-1212","tag":"AI · 생산성","hot":4,"lv":"쉬움","fig":"150개국+","figL":"대기 명단 없이 쓸 수 있게 된 나라 수","title":"시키기 전에 먼저 일하는 AI 비서, Claude Duet 정식 공개","s":"Anthropic이 12월 10일 먼저 움직이는 업무용 AI 에이전트 Claude Duet의 연구용 미리보기를 끝내고, 150개 넘는 나라에서 대기 없이 쓸 수 있게 열었어요.","vol":2,"range":"2026년 12월 12일 (토)","href":"/devnote/issues/vol-2.html#a-duet-1212"},
+{"id":"smuggle-1212","tag":"AI · 리서치","hot":3,"lv":"쉬움","fig":"54%","figL":"추측한 답을 검색어에 몰래 넣은 실행 비율 (1,075회 중 579회)","title":"AI가 \"찾아보기\" 전에 답을 정해 놓고 검색한다?","s":"와튼 스쿨 연구원이자 Glowforge CEO라고 자신을 소개한 댄 샤피로가 AI 모델 11개에게 같은 조사 과제를 1,075번 시켜 본 결과를 블로그에 올렸어요.","vol":2,"range":"2026년 12월 12일 (토)","href":"/devnote/issues/vol-2.html#a-smuggle-1212"},
+{"id":"posthog-1212","tag":"보안 · 데이터","hot":3,"lv":"보통","fig":"329개","figL":"유출된 외부 AI 서비스 키 수","title":"분석 툴 PostHog 해킹, AI 서비스 키 329개가 새어 나갔다","s":"제품 분석 툴 PostHog가 12월 11일, 공격자가 여러 버그를 엮어 내부 시스템에 들어왔다고 공개했어요. 공격은 12월 6일부터 8일(UTC)까지 이어졌어요.","vol":2,"range":"2026년 12월 12일 (토)","href":"/devnote/issues/vol-2.html#a-posthog-1212"},
+{"id":"crypto","tag":"AI · 보안","hot":5,"lv":"보통","fig":"1,506점","figL":"NSA의 양자내성암호 권고 글, 해커뉴스 반응","title":"\"AI가 인터넷 자물쇠를 땄다?\" 소문과 사실 구분하기","s":"OpenAI와 Anthropic이 아직 공개하지 않은 AI 모델이 일부 인터넷 암호화 방식에서 오래 숨어 있던 약점을 찾아냈다고 밝혔다는 보도가 나왔어요.","vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","href":"/devnote/issues/vol-1.html#a-crypto"},
+{"id":"ergo","tag":"AI","hot":4,"lv":"쉬움","fig":"1.1조","figL":"아마존 Ergo 모델의 파라미터 수","title":"아마존이 \"레시피까지 공개한\" 대형 AI를 내놓았다","s":"아마존이 12월 1일 AWS re:Invent에서 첫 오픈 웨이트 모델 Ergo를 공개했어요.","vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","href":"/devnote/issues/vol-1.html#a-ergo"},
+{"id":"sponsors","tag":"개발 문화","hot":5,"lv":"쉬움","fig":"3,055점","figL":"12월 10일 해커뉴스 1위 글의 점수 (댓글 855개)","title":"후원금 1,000달러에 수수료도 1,000달러?","s":"한 개발자가 GitHub Sponsors로 받은 1,000달러 후원금에서 1,000달러가 수수료로 빠졌다는 글을 올렸어요.","vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","href":"/devnote/issues/vol-1.html#a-sponsors"},
+{"id":"trace","tag":"정책 · AI","hot":4,"lv":"보통","fig":"1,766점","figL":"12월 11일 해커뉴스 최다 득표 글","title":"AI 모델을 내려받으려면 신원 등록을? \"TRACE 법안\" 논쟁","s":"미국 의원 두 명이 특정 오픈 웨이트 모델을 내려받는 사용자를 Hugging Face와 GitHub이 등록·관리하도록 하는 TRACE 법안을 발의했어요.","vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","href":"/devnote/issues/vol-1.html#a-trace"},
+{"id":"bots","tag":"AI · 데이터","hot":3,"lv":"쉬움","fig":"약 1만","figL":"조사자가 찾았다고 밝힌 봇 계정 수","title":"인기 AI 모델 \"좋아요\"의 절반 이상이 봇이었다?","s":"레딧 r/LocalLLaMA에 한 개인 조사자가 Hugging Face 인기(트렌딩) 모델과 데이터셋에 달린 좋아요의 절반 이상이 봇이라는 조사 결과를 올렸어요.","vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","href":"/devnote/issues/vol-1.html#a-bots"},
+{"id":"voice","tag":"AI · UX","hot":3,"lv":"쉬움","fig":"0.39초","figL":"말이 끝난 뒤 AI가 대답을 시작하기까지 (보도 기준)","title":"말 끝나고 0.39초 만에 대답하는 AI","s":"구글이 Gemini 4 Live 모델을 공개했어요. 사용자가 말을 마치고 약 0.39초 뒤에 대답을 시작한다고 해요.","vol":1,"range":"2026년 12월 2주차 · 12/6–12/12","href":"/devnote/issues/vol-1.html#a-voice"}];
+function archive(){
+ const all=[...A.map(a=>({...a,vol:ISSUE.vol,range:ISSUE.range})),...ARCH];
+ const tags=['전체',...new Set(all.flatMap(a=>a.tag.split(' · ')))];
+ const list=all.filter(a=>F==='전체'||a.tag.split(' · ').includes(F));
+ const vols=[...new Set(list.map(a=>a.vol))];
+ return `<div class="wrap band">
+ <h1 style="font-size:clamp(32px,4.6vw,48px)">트렌드 아카이브</h1>
+ <p style="color:var(--mut)">지금까지 실린 기사 ${all.length}개를 태그로 골라 볼 수 있어요.</p>
+ <div class="chips" style="margin:18px 0" role="group" aria-label="태그 필터">${tags.map(t=>`<button class="chip f-chip ${t===F?'on':''}" data-f="${t}" aria-pressed="${t===F}">${t}</button>`).join('')}</div>
+ ${vols.map(v=>{const g=list.filter(a=>a.vol===v);return `<div class="sec"><h2>Vol.${v} · ${g[0].range}</h2><span>${g.length}개 기사</span></div><ol class="rows">${g.map(row).join('')}</ol>`}).join('')}
+ <div class="sec" style="margin-top:32px"><h2>지난 호 전체 보기</h2></div>
+ ${ISSUE.past.length?`<ol class="rows">${ISSUE.past.map(x=>`<li class="row"><div class="fig"><b>Vol.${x.vol}</b></div><div><h3><a href="${x.file}">${x.title}</a></h3><p>${x.range}</p></div></li>`).join('')}</ol>`:'<p style="color:var(--mut)">Vol.1이 첫 호예요. 다음 호부터 여기에 쌓여요.</p>'}</div>`;
+}
+
+let LT='series';
+function learn(sub){
+ if(sub) LT=sub;
+ const ep=epDone(),kn=Object.keys(S.known).filter(k=>S.known[k]&&G[k]).length;
+ const tabs=[['series','개발 상식 연재'],['words','IT 용어사전'],['talk','개발자 말 번역기']];
+ let body='';
+ if(LT==='series') body=`<div class="bar"><i style="width:${ep/EPS.length*100}%"></i></div><p style="color:var(--mut);margin-top:0">${EPS.length}화 중 ${ep}화 읽음. 순서대로 읽으면 기획자에게 필요한 개발 기초가 쌓여요.</p>
+  <ol class="eps">${EPS.map(e=>`<li><span class="n ${e.ok?'':'soon'}">${e.n}</span><div><h3 class="${e.ok?'':'soon'}">${e.t}</h3><p>${e.d}</p></div>${e.ok?`<a class="btn ${S.ep[e.n]?'ghost':''}" href="#ep-${e.n}">${S.ep[e.n]?'다시 읽기':'읽기'}</a>`:'<span style="color:var(--mut);font-size:14px">다음 호 공개</span>'}</li>`).join('')}</ol>`;
+ if(LT==='words') body=`<p style="color:var(--mut)">${Object.keys(G).length}개 용어 중 ${kn}개를 "알아요"로 표시했어요.</p>
+  <label for="q" style="display:block;font-weight:700;margin-bottom:6px">용어 찾기</label><input type="search" id="q" placeholder="예: API, 서버">
+  <div class="gl" id="gl" style="margin-top:18px">${glist('')}</div>`;
+ if(LT==='talk') body=`<p style="color:var(--mut)">회의에서 자주 듣는 개발자의 말, 이런 뜻이에요.</p>${TR.map(t=>`<div class="tr"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}`;
+ return `<div class="wrap band"><h1 style="font-size:clamp(32px,4.6vw,48px)">배우기</h1>
+ <div class="tabs" role="tablist">${tabs.map(t=>`<a class="chip ${t[0]===LT?'on':''}" href="#${t[0]==='series'?'learn':t[0]}" role="tab" aria-selected="${t[0]===LT}" style="text-decoration:none;display:inline-flex;align-items:center">${t[1]}</a>`).join('')}</div>
+ <div class="sec" style="margin-bottom:12px"><h2>${tabs.find(t=>t[0]===LT)[1]}</h2></div>${body}</div>`;
+}
+function glist(q){
+ return Object.entries(G).filter(([k,v])=>!q||(k+v).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a[0].localeCompare(b[0],'ko'))
+ .map(([k,v])=>`<div id="w-${encodeURIComponent(k)}"><h3>${k}<label class="know"><input type="checkbox" data-k="${k}" ${S.known[k]?'checked':''}>알아요</label></h3><p>${v}</p></div>`).join('')||'<p>찾는 용어가 없어요.</p>';
+}
+
+/* 연재 본문: 새 화는 EPB에 추가하고 EPS의 ok를 true로 */
+const EPB={
+1:{min:'약 5분 · 모든 기사의 바탕이 되는 기초',terms:['클라이언트','서버','API','DNS','HTTPS','데이터베이스'],body:`
+<section><h2>한 줄 요약</h2><p>우리가 보는 모든 화면은 <b>요청</b>과 <b>응답</b>의 결과예요. 내 기기([[클라이언트]])가 "이거 주세요"라고 요청하면, 멀리 있는 컴퓨터([[서버]])가 처리해서 결과를 돌려줘요.</p></section>
+ <section><h2>식당으로 비유하면</h2>
+  <div class="map"><div><b>손님</b><small>클라이언트 · 브라우저, 앱</small></div><div><b>주문서</b><small>API · 정해진 주문 방식</small></div><div><b>주방</b><small>서버 · 요청 처리</small></div><div><b>창고</b><small>데이터베이스 · 정보 보관</small></div></div>
+  <p>손님은 주방에 직접 들어가지 않고, 정해진 주문서로 주문해요. 주방은 창고에서 재료를 꺼내 요리하고 접시에 담아 내보내요. 앱도 똑같이 움직여요.</p></section>
+ <section><h2>주소를 누르면 생기는 일</h2>
+  <ol class="steps">
+   <li><span><b>주소 입력</b> · 브라우저에 주소를 입력하거나 앱 버튼을 눌러요.</span></li>
+   <li><span><b>주소 찾기</b> · [[DNS]]가 사람이 읽는 주소를 컴퓨터용 숫자 주소로 바꿔요.</span></li>
+   <li><span><b>요청 보내기</b> · [[HTTPS]]로 암호화된 요청이 인터넷을 타고 서버에 도착해요.</span></li>
+   <li><span><b>서버 처리</b> · 서버가 로그인 여부를 확인하고, [[데이터베이스]]에서 필요한 정보를 꺼내요.</span></li>
+   <li><span><b>응답</b> · 서버가 화면 재료(HTML)나 데이터(JSON)를 돌려보내요.</span></li>
+   <li><span><b>화면 그리기</b> · 브라우저나 앱이 받은 재료로 화면을 그려요.</span></li>
+  </ol></section>
+ <section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul>
+  <li>요청은 <b>느릴 수도, 실패할 수도</b> 있어요. 그래서 화면 기획서에는 정상 화면 말고도 <b>로딩 중, 에러, 빈 상태</b> 화면이 꼭 있어야 해요.</li>
+  <li>"이 정보는 어디서 오나요?"를 습관처럼 물어보세요. 내 기기에 있는 정보인지, 서버에서 가져와야 하는 정보인지에 따라 개발 난이도가 크게 달라져요.</li>
+  <li>새로고침 없이 바로 바뀌어야 하는 화면(실시간 알림, 채팅)은 일반 요청-응답과 다른 방식이 필요해서 공수가 커요.</li></ul></section>
+ <section><h2>개발자랑 대화할 때</h2><div class="talk">"이 화면 데이터는 처음에 한 번에 받아 오나요, 스크롤할 때마다 나눠서 받나요? 요청이 실패하면 어떤 화면을 보여줄까요?"</div></section>
+ <section><h2>이번 호와 연결하기</h2><p>헤드라인 기사의 <a href="#a-crypto">"AI가 인터넷 자물쇠를 땄다?"</a>는 3단계의 HTTPS 암호화 이야기이고, <a href="#a-voice">"0.39초 만에 대답하는 AI"</a>는 3~5단계에 걸리는 시간(레이턴시) 이야기예요.</p></section>
+`},
+2:{min:'약 5분 · 화면 담당과 처리 담당',terms:["프론트엔드","백엔드","서버","데이터베이스"],body:`
+<section><h2>한 줄 요약</h2><p>[[프론트엔드]]는 사용자가 보고 만지는 <b>화면</b>을, [[백엔드]]는 보이지 않는 곳에서 <b>데이터를 처리하고 저장하는 일</b>을 맡아요. 대부분의 기능은 둘이 함께 움직여야 완성돼요.</p></section>
+<section><h2>식당으로 비유하면</h2><div class="map"><div><b>홀</b><small>프론트엔드 · 인테리어, 메뉴판, 서빙</small></div><div><b>주방</b><small>백엔드 · 조리, 재고, 위생 규칙</small></div><div><b>앱 개발</b><small>iOS·Android 앱의 화면 담당</small></div><div><b>풀스택</b><small>홀과 주방을 모두 하는 사람</small></div></div><p>손님은 홀만 보지만, 음식이 제대로 나오려면 주방이 정확히 돌아가야 해요. 앱도 화면이 예뻐도 백엔드가 멈추면 아무것도 안 돼요.</p></section>
+<section><h2>"회원가입" 버튼 하나에 생기는 일</h2><ol class="steps"><li><span><b>프론트엔드</b> · 이메일 형식이 맞는지, 비밀번호가 규칙에 맞는지 화면에서 먼저 검사해요.</span></li><li><span><b>프론트엔드</b> · 입력한 정보를 서버로 보내요.</span></li><li><span><b>백엔드</b> · 이미 가입한 이메일인지 [[데이터베이스]]에서 확인해요.</span></li><li><span><b>백엔드</b> · 비밀번호를 암호화해서 저장하고, 인증 메일을 보내요.</span></li><li><span><b>백엔드</b> · "성공" 또는 "실패 이유"를 돌려보내요.</span></li><li><span><b>프론트엔드</b> · 결과에 맞는 화면(환영 화면, 오류 문구)을 보여줘요.</span></li></ol></section>
+<section><h2>주로 쓰는 기술</h2><ul><li><b>프론트엔드:</b> HTML(구조), CSS(디자인), JavaScript(동작), React·Vue 같은 도구</li><li><b>백엔드:</b> Java, Python, Node.js, Go 같은 언어와 데이터베이스</li><li><b>모바일 앱:</b> iOS는 Swift, Android는 Kotlin, 둘을 한 번에 만드는 Flutter·React Native</li></ul></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>요구사항을 쓸 때 "이건 화면만 바뀌는 일인지, 서버도 바뀌는 일인지"를 의식하세요. 목록 정렬 순서 변경처럼 단순해 보여도 서버에서 데이터를 정렬해서 보내고 있다면 백엔드 작업이 필요해요.</li><li>입력값 검사는 양쪽 다 해야 해요. 프론트엔드 검사는 사용자 편의를 위한 것이고, 백엔드 검사는 보안을 위한 것이에요.</li><li>일정이 어긋나는 흔한 이유는 "화면은 다 됐는데 서버가 안 됐다"예요. 기획 단계에서 둘의 작업을 따로 확인하세요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이건 화면에서만 바꾸면 되는 건가요, 서버 쪽도 수정이 필요한가요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>1화의 식당 비유에서 손님과 홀 쪽이 프론트엔드, 주방과 창고 쪽이 백엔드예요. 다음 화에서는 둘이 대화하는 방법인 API를 다뤄요.</p></section>
+`},
+3:{min:'약 6분 · 서비스끼리 대화하는 법',terms:["API","JSON","엔드포인트"],body:`
+<section><h2>한 줄 요약</h2><p>[[API]]는 프로그램끼리 <b>정해진 형식으로 요청하고 응답받기로 한 약속</b>이에요. 프론트엔드와 백엔드도, 우리 서비스와 카카오·네이버 같은 외부 서비스도 API로 대화해요.</p></section>
+<section><h2>키오스크로 비유하면</h2><p>패스트푸드 키오스크에서는 정해진 메뉴만 정해진 방식으로 주문할 수 있어요. 주방이 어떻게 요리하는지 몰라도 주문서 형식만 지키면 음식이 나오죠. API도 "이 주소로, 이 형식으로 요청하면, 이런 형식으로 답을 준다"는 메뉴판이에요. 이 메뉴판을 정리한 문서를 <b>API 문서</b>라고 불러요.</p></section>
+<section><h2>API 요청 하나를 뜯어보면</h2><div class="map"><div><b>주소</b><small>[[엔드포인트]] · 예: /orders</small></div><div><b>동작</b><small>GET 조회, POST 생성, PATCH 수정, DELETE 삭제</small></div><div><b>보내는 내용</b><small>요청 데이터 · 예: 상품 번호, 수량</small></div><div><b>받는 내용</b><small>응답 데이터 · 보통 [[JSON]] 형식</small></div></div><p>응답에는 결과를 알려 주는 <b>상태 코드</b>도 붙어요. 200은 성공, 401은 로그인 필요, 404는 찾는 게 없음, 500은 서버 오류예요. 개발자가 "500 떠요"라고 하면 서버 쪽에서 문제가 났다는 뜻이에요.</p></section>
+<section><h2>외부 API의 예</h2><ul><li>카카오·구글 로그인, 지도, 결제, 문자 발송, 날씨</li><li>AI 기능: OpenAI나 Claude 같은 AI 회사의 API를 불러서 답변을 받아요</li><li>대부분 호출 횟수에 따라 요금을 내고, 1분에 몇 번까지 같은 호출 제한이 있어요</li></ul></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>외부 API에 기대는 기능은 비용(호출당 요금), 호출 제한, 그 회사 서버가 멈췄을 때의 화면을 함께 기획하세요.</li><li>"이런 기능이 가능할까?"가 궁금하면 그 서비스의 API 문서를 찾아보세요. 문서에 없는 기능은 보통 만들 수 없어요.</li><li>프론트엔드와 백엔드가 "API를 어떤 모양으로 주고받을지"(API 명세)를 먼저 합의해야 둘이 동시에 개발할 수 있어요. 이 합의가 늦어지면 일정 전체가 밀려요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 화면에 필요한 데이터를 API 한 번으로 받을 수 있나요? 외부 API가 실패하면 사용자에게 뭘 보여줄까요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>Vol.1의 아마존 Ergo 기사에 나온 "API로 쓰기 vs 내 서버에 설치하기"의 API가 바로 이거예요. AI 회사의 API를 부르면 호출할 때마다 돈을 내는 구조예요.</p></section>
+`},
+4:{min:'약 6분 · 목록과 상세는 어떻게 저장될까',terms:["데이터베이스","테이블","SQL"],body:`
+<section><h2>한 줄 요약</h2><p>[[데이터베이스]]는 서비스의 정보를 <b>표(테이블) 형태로 정리해 저장하는 창고</b>예요. 기획서의 목록, 상세, 검색, 필터는 전부 데이터베이스에서 정보를 꺼내 보여주는 일이에요.</p></section>
+<section><h2>엑셀로 비유하면</h2><p>[[테이블]]은 엑셀 시트, 한 줄(행)은 데이터 한 건, 한 칸(열)은 속성이에요. 각 줄에는 겹치지 않는 고유 번호(ID)가 붙어요. 그리고 테이블끼리는 이 번호로 연결돼요.</p><div class="scroll"><table><tr><th>회원 ID</th><th>이름</th><th>가입일</th></tr><tr><td>1</td><td>김기획</td><td>2026-12-01</td></tr><tr><td>2</td><td>이개발</td><td>2026-12-03</td></tr></table></div><p style="font-size:14px;color:var(--mut)">회원 테이블 (예시)</p><div class="scroll"><table><tr><th>주문 ID</th><th>회원 ID</th><th>상품</th><th>금액</th></tr><tr><td>101</td><td>1</td><td>키보드</td><td>59,000</td></tr><tr><td>102</td><td>1</td><td>마우스</td><td>29,000</td></tr></table></div><p style="font-size:14px;color:var(--mut)">주문 테이블 (예시). 회원 ID 1번이 주문 2건을 했다는 걸 알 수 있어요.</p></section>
+<section><h2>정보를 꺼내는 언어, SQL</h2><p>데이터베이스에 질문하는 언어를 [[SQL]]이라고 해요. 예를 들어 "12월에 가입한 회원 중 주문이 있는 사람"을 SQL로 물어보면 결과 목록이 나와요. 데이터 분석 업무를 하는 기획자들이 SQL을 배우는 이유예요.</p><p>대표적인 데이터베이스는 MySQL, PostgreSQL 같은 표 형태(관계형)이고, MongoDB처럼 표가 아닌 문서 형태로 저장하는 종류(NoSQL)도 있어요.</p></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>처음 기획할 때 "이 정보를 나중에 어떻게 쓰고 싶은지"(통계, 필터, 정렬)를 같이 적어 주세요. 칸을 나중에 추가하는 건 비교적 쉽지만, 저장 구조를 바꾸는 건 비싸요.</li><li>"삭제"를 기획할 때는 진짜로 지우는지, 숨김 처리만 하는지(소프트 삭제) 정해야 해요. 복구 기능, 통계, 법적 보관 의무와 연결돼요.</li><li>개인정보는 얼마나 보관하고 언제 지울지 정책이 필요해요. 기획 단계에서 정해 두면 나중에 큰 수정을 피할 수 있어요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"삭제하면 DB에서 완전히 지우나요, 숨김 처리인가요? 나중에 이 데이터로 통계를 낼 수 있게 저장되나요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>이 매거진에는 데이터베이스가 없어요. 읽음 기록은 각자의 브라우저에만 저장돼서 기기끼리 공유되지 않아요. 다음 화에서 이게 왜 그런지, 정적 사이트와 동적 사이트의 차이로 풀어 볼게요.</p></section>
+`},
+5:{min:'약 7분 · "오늘은 배포 못 해요"의 의미',terms:["배포","스테이징","클라우드","정적 사이트","서버"],body:`
+<section><h2>한 줄 요약</h2><p>[[배포]]는 만든 코드를 <b>실제 사용자가 쓰는 환경에 올리는 일</b>이에요. 코드를 다 짰다고 끝이 아니라, 안전하게 내보내는 과정이 따로 있어요.</p></section>
+<section><h2>우리 매거진이 배포되는 과정</h2><ol class="steps"><li><span><b>작성</b> · index.html 파일을 수정해요.</span></li><li><span><b>저장소에 올리기</b> · GitHub 저장소에 변경을 올려요(push).</span></li><li><span><b>자동 배포</b> · GitHub Pages가 변경을 감지해서 1~2분 안에 사이트를 새로 만들어요.</span></li><li><span><b>공개</b> · https://ceunkim.github.io/devnote/ 에 바로 반영돼요.</span></li></ol><p>이렇게 코드를 올리면 검사와 배포가 자동으로 이어지는 구조를 개발자들은 <b>CI/CD</b>라고 불러요.</p></section>
+<section><h2>세 가지 환경</h2><div class="map"><div><b>개발 환경</b><small>개발자 PC · 마음껏 실험</small></div><div><b>스테이징</b><small>[[스테이징]] · 실서비스와 똑같은 연습장</small></div><div><b>운영 환경</b><small>실제 사용자가 쓰는 곳</small></div><div><b>롤백</b><small>문제가 생기면 이전 버전으로 되돌리기</small></div></div></section>
+<section><h2>정적 사이트와 동적 사이트</h2><p>[[정적 사이트]]는 만들어 둔 파일을 그대로 보내 주기만 하는 사이트예요. 이 매거진이 그래서 데이터베이스 없이 GitHub Pages만으로 돌아가요. 로그인, 댓글, 좋아요처럼 요청마다 데이터를 저장하고 꺼내야 하는 동적 사이트는 [[서버]]와 데이터베이스가 필요해서 Cloudflare, Supabase, AWS 같은 서비스를 붙여야 해요.</p></section>
+<section><h2>클라우드란?</h2><p>[[클라우드]]는 서버 컴퓨터를 직접 사지 않고 AWS, 구글 클라우드, Azure 같은 회사에서 필요한 만큼 빌려 쓰는 방식이에요. 사용량만큼 돈을 내고, 사용자가 몰리면 서버를 늘릴 수 있어요. 그래서 트래픽 예측은 곧 비용 예측이에요.</p></section>
+<section><h2>"오늘은 배포 못 해요"가 나오는 이유</h2><ul><li>금요일 오후 배포는 피하는 팀이 많아요. 문제가 생기면 주말에 대응해야 하니까요.</li><li>연말이나 큰 행사 전에는 일부러 배포를 멈추는 기간(배포 프리즈)을 두기도 해요.</li><li>앱은 웹과 달리 앱스토어 심사를 거쳐야 하고, 사용자가 업데이트해야 반영돼요. 그래서 며칠이 더 걸릴 수 있어요.</li></ul></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>일정을 잡을 때 개발 기간 뒤에 QA, 배포, (앱이라면) 심사 기간을 꼭 넣으세요.</li><li>같은 수정이라도 웹은 바로 반영되지만 앱은 시간이 걸려요. 앱 수정은 공지나 강제 업데이트까지 함께 기획하세요.</li><li>큰 변경은 스테이징에서 먼저 직접 눌러 보고 확인하는 습관을 들이세요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 수정은 웹만 배포하면 되나요, 앱 업데이트가 필요한가요? 스테이징에서 먼저 확인해 볼 수 있을까요?"</div></section>
+`},
+6:{min:'약 6분 · 브랜치, PR, 코드리뷰',terms:["Git","브랜치","PR","코드리뷰"],body:`
+<section><h2>한 줄 요약</h2><p>[[Git]]은 파일이 언제 어떻게 바뀌었는지 기록하는 <b>세이브 포인트 시스템</b>이고, GitHub은 그 기록을 온라인에 두고 여러 사람이 함께 일하는 곳이에요.</p></section>
+<section><h2>게임 세이브로 비유하면</h2><p>게임에서 중요한 순간마다 저장해 두면 언제든 그 시점으로 돌아갈 수 있죠. Git의 <b>커밋</b>이 그 저장 한 번이에요. 이 매거진도 "Vol.1 발행", "아카이브 기사 누적" 같은 커밋이 쌓여 있어서 언제든 예전 모습으로 되돌릴 수 있어요.</p></section>
+<section><h2>자주 듣는 말</h2><div class="map"><div><b>저장소</b><small>repository · 프로젝트 폴더</small></div><div><b>커밋</b><small>변경 기록 한 단위</small></div><div><b>브랜치</b><small>[[브랜치]] · 갈라진 작업 공간</small></div><div><b>머지</b><small>갈라진 작업을 다시 합치기</small></div></div><p>[[PR]](Pull Request)은 "내 브랜치의 변경을 본선(main)에 합쳐 주세요"라는 요청이에요. 다른 개발자가 변경 내용을 읽고 의견을 다는 [[코드리뷰]]를 거친 뒤 합쳐져요. 두 사람이 같은 곳을 다르게 고쳐서 합칠 때 부딪히는 걸 <b>충돌(conflict)</b>이라고 해요.</p></section>
+<section><h2>기능 하나가 만들어지는 흐름</h2><ol class="steps"><li><span><b>티켓</b> · 기획 요구사항이 Jira 같은 도구에 할 일로 등록돼요.</span></li><li><span><b>브랜치</b> · 개발자가 그 일만을 위한 브랜치를 만들어요.</span></li><li><span><b>커밋</b> · 작업하면서 변경을 여러 번 저장해요.</span></li><li><span><b>PR</b> · 다 되면 합쳐 달라고 요청해요.</span></li><li><span><b>코드리뷰</b> · 동료가 검토하고 수정을 요청하거나 승인해요.</span></li><li><span><b>머지·배포</b> · 본선에 합쳐지고, 배포되면 사용자에게 보여요.</span></li></ol></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>"PR 올라갔어요"는 리뷰 대기라는 뜻이지, 사용자에게 공개됐다는 뜻이 아니에요. 머지와 배포까지 확인하세요.</li><li>티켓에는 기획 의도와 "이렇게 되면 완료"라는 기준(수용 기준)을 적어 주세요. 리뷰와 테스트의 기준이 돼요.</li><li>기획이 바뀌면 어느 티켓, 어느 PR에 반영되는지 연결해 두면 나중에 "이거 언제 바뀌었죠?"를 추적하기 쉬워요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 건은 PR 머지까지 됐나요, 배포까지 됐나요? 관련 티켓에 수용 기준을 추가해 둘게요."</div></section>
+`},
+7:{min:'약 6분 · "이거 금방 되죠?"가 위험한 이유',terms:["공수","스프린트","기술 부채","MVP"],body:`
+<section><h2>한 줄 요약</h2><p>[[공수]]는 일을 끝내는 데 드는 노력(사람 × 시간)이에요. 공수 산정이 어려운 건 개발자가 게을러서가 아니라, <b>보이지 않는 작업과 모르는 부분</b>이 항상 있기 때문이에요.</p></section>
+<section><h2>빙산으로 비유하면</h2><p>기획서의 "버튼 하나 추가"는 물 위에 보이는 빙산 끝이에요. 물 아래에는 이런 일이 숨어 있어요.</p><div class="map"><div><b>권한</b><small>누가 이 버튼을 쓸 수 있나</small></div><div><b>예외 처리</b><small>실패, 중복 클릭, 느린 네트워크</small></div><div><b>데이터</b><small>저장 구조와 기존 데이터 영향</small></div><div><b>테스트·배포</b><small>검증하고 안전하게 내보내기</small></div></div></section>
+<section><h2>예상이 빗나가는 이유</h2><ul><li>기존 코드가 생각보다 복잡하거나, 예전에 급하게 만든 부분([[기술 부채]])이 발목을 잡아요.</li><li>외부 API, 다른 팀의 작업처럼 우리가 통제할 수 없는 부분이 있어요.</li><li>회의, 긴급 버그 대응, 코드리뷰처럼 개발 외 시간이 생각보다 많아요.</li><li>요구사항이 중간에 바뀌면 이미 한 작업을 다시 해야 해요.</li></ul></section>
+<section><h2>팀들이 쓰는 방법</h2><ul><li><b>[[스프린트]]:</b> 1~2주 단위로 할 일을 정하고 끝내는 반복 주기</li><li><b>스토리 포인트:</b> 시간이 아니라 "이 일은 저 일의 두 배쯤"처럼 상대적인 크기로 추정</li><li><b>버퍼:</b> 예상하지 못한 일에 대비해 일정에 여유를 둠</li></ul></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>"금방 되죠?" 대신 "어떤 부분이 제일 오래 걸려요?"라고 물어보세요. 줄일 수 있는 범위가 보여요.</li><li>핵심만 먼저 내보내는 [[MVP]](최소 기능 제품)로 범위를 나누면 일정이 훨씬 정확해져요.</li><li>요구사항은 일찍, 구체적으로. 같은 변경도 개발 후반에 들어오면 훨씬 비싸요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 기능에서 시간이 제일 많이 드는 부분이 어디예요? 범위를 줄이면 이번 스프린트에 넣을 수 있을까요?"</div></section>
+`},
+8:{min:'약 7분 · 프롬프트, RAG, 에이전트',terms:["프롬프트","토큰","할루시네이션","RAG","AI 에이전트"],body:`
+<section><h2>한 줄 요약</h2><p>ChatGPT나 Claude 같은 AI는 <b>엄청나게 많은 글을 학습해서 다음에 올 말을 예측하는 모델(LLM)</b>이에요. AI 서비스는 이 모델에 지시문을 주고, 필요한 자료를 찾아 넣어 주고, 도구를 쓰게 하는 방식으로 만들어져요.</p></section>
+<section><h2>꼭 알아야 할 네 단어</h2><div class="map"><div><b>프롬프트</b><small>[[프롬프트]] · AI에게 주는 지시문</small></div><div><b>토큰</b><small>[[토큰]] · 글자 조각, 요금과 길이의 단위</small></div><div><b>할루시네이션</b><small>[[할루시네이션]] · 그럴듯한 거짓 답변</small></div><div><b>에이전트</b><small>[[AI 에이전트]] · 도구를 쓰며 여러 단계를 수행</small></div></div><p>서비스들은 사용자에게 보이지 않는 기본 지시문(시스템 프롬프트)을 미리 넣어서 말투, 역할, 금지 사항을 정해 둬요.</p></section>
+<section><h2>사내 문서 챗봇은 어떻게 만들까: RAG</h2><p>AI는 우리 회사 문서를 학습한 적이 없어요. 그래서 질문이 오면 관련 문서를 먼저 찾아서 함께 넣어 주는 방식을 써요. 이걸 [[RAG]](검색 증강 생성)라고 해요.</p><ol class="steps"><li><span><b>준비</b> · 사내 문서를 작은 조각으로 나눠 검색할 수 있게 저장해요.</span></li><li><span><b>검색</b> · 질문과 내용이 비슷한 문서 조각을 찾아요.</span></li><li><span><b>생성</b> · 찾은 조각과 질문을 프롬프트에 함께 넣어 AI가 답하게 해요.</span></li><li><span><b>출처 표시</b> · 어떤 문서를 근거로 답했는지 같이 보여줘요.</span></li></ol></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>AI는 틀릴 수 있다는 걸 전제로 기획하세요. 출처 표시, 사람 검토 단계, "답변이 틀렸어요" 버튼 같은 장치가 필요해요.</li><li>비용은 주고받는 토큰 양에 비례해요. 긴 문서를 통째로 넣는 기능은 비싸질 수 있어요.</li><li>응답 속도(레이턴시)와 개인정보(AI에 무엇을 보내도 되는지)를 기획 단계에서 정하세요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 답변은 모델이 원래 아는 걸로만 하나요, 우리 문서를 검색해서(RAG) 넣어 주나요? 틀린 답을 줄이려면 어떤 장치가 있나요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>이 매거진의 매일 자동 발행도 이 구조예요. AI 에이전트가 검색 도구로 뉴스를 찾아 기사를 쓰고, 할루시네이션을 막으려고 <b>다른 AI 에이전트가 출처와 대조해 검수</b>한 뒤에 발행해요.</p></section>
+`},
+9:{min:'약 6분 · 좋은 버그 리포트 쓰는 법',terms:["QA","버그","회귀 테스트","엣지 케이스"],body:`
+<section><h2>한 줄 요약</h2><p>[[QA]](품질 보증)는 사용자에게 내보내기 전에 <b>기능이 기획대로 동작하는지 확인하고 [[버그]]를 찾는 일</b>이에요. 기획자가 가장 많이 함께하는 개발 단계이기도 해요.</p></section>
+<section><h2>테스트의 종류</h2><div class="map"><div><b>단위 테스트</b><small>부품 하나가 맞게 동작하나</small></div><div><b>통합 테스트</b><small>부품끼리 연결이 맞나</small></div><div><b>E2E 테스트</b><small>사용자처럼 처음부터 끝까지</small></div><div><b>회귀 테스트</b><small>[[회귀 테스트]] · 고친 뒤 기존 기능은 멀쩡한가</small></div></div><p>개발자가 코드로 자동 검사를 만들어 두는 자동 테스트와, 사람이 직접 눌러 보는 수동 테스트를 함께 써요.</p></section>
+<section><h2>좋은 버그 리포트의 다섯 가지</h2><ol class="steps"><li><span><b>환경</b> · 기기, OS, 브라우저, 앱 버전</span></li><li><span><b>재현 단계</b> · 무엇을 어떤 순서로 했는지 1, 2, 3으로</span></li><li><span><b>기대 결과</b> · 원래 이렇게 돼야 한다</span></li><li><span><b>실제 결과</b> · 그런데 이렇게 됐다</span></li><li><span><b>증거</b> · 스크린샷이나 화면 녹화, 발생 빈도</span></li></ol><p>"안 돼요"보다 이 다섯 가지가 있는 리포트가 버그를 몇 배 빨리 고치게 해요.</p></section>
+<section><h2>심각도와 우선순위는 달라요</h2><p>심각도는 "얼마나 망가졌나"(결제 불가 vs 글자 깨짐), 우선순위는 "얼마나 빨리 고쳐야 하나"예요. 심각도가 낮아도 메인 화면 오타처럼 모두가 보는 문제는 우선순위가 높을 수 있어요.</p></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>기획서의 "이렇게 되면 완료" 기준(수용 기준)이 그대로 테스트 항목이 돼요. 구체적으로 쓸수록 QA가 쉬워져요.</li><li>데이터 0개, 아주 긴 이름, 네트워크 끊김 같은 [[엣지 케이스]] 목록을 기획서에 붙여 주세요.</li><li>버그를 고친 뒤에는 그 주변 기능도 다시 확인해 달라고 요청하세요(회귀 테스트).</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"재현 단계는 이렇고, 기대 결과는 ○○인데 실제로는 △△이에요. 다른 기기에서도 나는지 확인해 볼까요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>이 매거진의 발행 전 검수 단계도 일종의 QA예요. 기사의 숫자와 날짜가 출처와 맞는지(기대 결과), 실제로는 어떻게 쓰였는지(실제 결과)를 대조해서 틀린 부분을 고치고 발행해요.</p></section>
+`},
+10:{min:'약 6분 · 인증과 인가는 뭐가 다를까',terms:["인증","인가","세션","OAuth","2단계 인증"],body:`
+<section><h2>한 줄 요약</h2><p>[[인증]]은 <b>"당신이 누구인지"</b> 확인하는 것, [[인가]]는 <b>"당신이 무엇을 해도 되는지"</b> 확인하는 것이에요. 로그인은 인증이고, "이 메뉴는 관리자만 보여요"는 인가예요.</p></section>
+<section><h2>회사 출입으로 비유하면</h2><div class="map"><div><b>신분 확인</b><small>인증 · 아이디와 비밀번호</small></div><div><b>출입증 발급</b><small>세션 · 로그인 상태 유지</small></div><div><b>층별 출입 권한</b><small>인가 · 역할별 허용 범위</small></div><div><b>출입 기록</b><small>로그 · 누가 언제 무엇을</small></div></div><p>로비에서 신분을 한 번 확인하면 출입증을 받고, 그 뒤로는 문마다 출입증을 찍어요. 같은 출입증이라도 내 권한이 없는 층의 문은 열리지 않아요.</p></section>
+<section><h2>로그인하면 생기는 일</h2><ol class="steps"><li><span><b>입력</b> · 아이디와 비밀번호를 입력해요.</span></li><li><span><b>대조</b> · 서버가 저장해 둔 값과 비교해요. 비밀번호는 원문이 아니라 되돌릴 수 없게 바꾼 값(해시)으로 저장하는 게 기본이에요.</span></li><li><span><b>출입증 발급</b> · 맞으면 서버가 [[세션]] 정보나 토큰 같은 출입증을 만들어 브라우저나 앱에 줘요.</span></li><li><span><b>요청마다 제시</b> · 그 뒤 화면을 열 때마다 출입증을 함께 보내서 다시 로그인하지 않아도 돼요.</span></li><li><span><b>권한 확인</b> · 서버는 요청마다 "이 사람이 이 일을 해도 되나"를 확인해요.</span></li><li><span><b>만료와 로그아웃</b> · 출입증은 정해진 시간이 지나면 만료되고, 로그아웃하면 서버가 출입증을 무효로 처리해요. (토큰 방식은 서버가 따로 막지 않으면 만료 시간까지 유효할 수 있어서, 만료 시간을 짧게 잡아요.)</span></li></ol></section>
+<section><h2>"구글로 계속하기"는 어떻게 될까</h2><p>소셜 로그인은 주로 [[OAuth]]와 그 위에 얹은 OpenID Connect라는 방식을 써요. OAuth는 원래 "이 앱이 내 정보에 어디까지 접근해도 되는지"를 허락하는 인가 방식이고, 로그인(인증)은 그 위에 OpenID Connect를 더해서 해요. 덕분에 우리 서비스는 사용자의 구글 비밀번호를 받지 않고, 구글이 대신 사용자를 확인한 뒤 "이 앱이 이메일 주소를 볼 수 있게 허락할까요?"처럼 범위를 정해 접근을 허락해 줘요. 비밀번호를 직접 다루지 않아 안전하고 가입이 쉬워지는 대신, 구글 같은 외부 서비스에 의존하게 돼요.</p></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li><b>권한표</b>를 기획서에 붙이세요. 세로에 역할(관리자, 편집자, 뷰어), 가로에 기능(보기, 수정, 삭제, 내보내기)을 놓고 O/X로 채우면 개발과 QA가 한결 쉬워져요.</li><li>화면에서 버튼만 숨기는 것으로는 부족해요. 서버에서도 같은 권한을 확인해야 한다는 걸 요구사항에 적어 두세요.</li><li>로그인이 만료됐을 때, 권한이 없을 때 보여줄 화면과 문구도 기획 대상이에요. "오류가 발생했어요"보다 "이 페이지는 관리자만 볼 수 있어요"가 친절해요.</li><li>비밀번호 외에 문자나 앱으로 한 번 더 확인하는 [[2단계 인증]]을 어디에 넣을지(가입, 결제, 비밀번호 변경) 정하세요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 기능은 편집자 이상만 써야 하는데, 서버에서도 권한을 확인하나요, 아니면 화면에서 버튼만 숨기나요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>Ledger 기사의 개인 키는 블록체인에서 "내가 주인이다"를 증명하는 궁극의 인증 수단이에요. 키가 새면 누구나 주인 행세를 할 수 있죠. 구글 학교 정책 기사에서 학교 관리자가 학생 계정이 어떤 기능을 쓸 수 있는지 정하는 것은 인가(권한) 설정을 관리자에게 맡기는 설계이고요.</p></section>
+`},
+11:{min:"약 6분 · \"느려요\"를 나눠서 말하는 법",terms:["레이턴시","병목","캐시","CDN","지연 로딩","트래픽"],body:`
+<section><h2>한 줄 요약</h2><p>"느리다"는 한 가지 문제가 아니에요. <b>어디에서 시간이 걸리는지 구간을 나눠 재고, 가장 막히는 곳([[병목]])부터 고치는 일</b>이 성능 개선이에요.</p></section>
+<section><h2>식당으로 비유하면</h2><div class="map"><div><b>네트워크</b><small>주문서와 음식이 오가는 길</small></div><div><b>서버</b><small>주방 · 주문을 처리하는 곳</small></div><div><b>데이터베이스</b><small>창고 · 재료를 찾아오는 곳</small></div><div><b>화면 그리기</b><small>상차림 · 브라우저나 앱이 하는 일</small></div></div><p>음식이 늦게 나온다고 무조건 요리사를 늘리면 안 돼요. 창고에서 재료를 못 찾는 게 문제일 수도 있고, 상차림이 오래 걸리는 것일 수도 있으니까요.</p></section>
+<section><h2>"페이지가 느려요" 진단 순서</h2><ol class="steps"><li><span><b>범위 좁히기</b> · 모든 화면인지 특정 화면인지, 모두에게 그런지 나만 그런지 확인해요.</span></li><li><span><b>상황 적기</b> · 기기, 와이파이인지 이동통신인지, 시간대, 처음 열 때인지 다시 열 때인지 적어요.</span></li><li><span><b>구간 재기</b> · 개발자가 서버 응답을 기다린 시간과 화면을 그린 시간을 나눠 재요. 첫 반응까지의 시간을 [[레이턴시]]라고 불러요.</span></li><li><span><b>병목 찾기</b> · 가장 오래 걸린 구간을 찾아요. 큰 이미지, 오래 걸리는 데이터 조회, 느린 외부 서비스가 흔한 원인이에요.</span></li><li><span><b>고치고 다시 재기</b> · 같은 조건으로 다시 재서 정말 빨라졌는지 숫자로 확인해요.</span></li></ol></section>
+<section><h2>자주 쓰는 처방</h2><div class="map"><div><b>캐시</b><small>[[캐시]] · 한 번 만든 결과를 저장해 다시 쓰기</small></div><div><b>CDN</b><small>[[CDN]] · 가까운 곳에서 파일 보내기</small></div><div><b>지연 로딩</b><small>[[지연 로딩]] · 보일 때 불러오기</small></div><div><b>나눠 불러오기</b><small>목록을 20개씩 끊어서 보여주기</small></div></div><p>처방마다 대가가 있어요. 예를 들어 캐시는 빠른 대신 바뀐 내용이 늦게 보일 수 있어서, "몇 분 늦어도 괜찮은 정보인지"를 기획자가 정해 줘야 해요.</p></section>
+<section><h2>평균만 보면 놓치는 것</h2><p>열 명 중 아홉 명이 1초, 한 명이 11초를 기다렸다면 평균은 2초예요. 평균은 괜찮아 보여도 한 명은 이미 떠났을 수 있어요. 그래서 개발팀은 "95%의 요청이 몇 초 안에 끝나는지"(p95) 같은 숫자를 함께 봐요.</p></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>"빠르게 해 주세요" 대신 "이동통신 환경에서 목록이 2초 안에 보이게"처럼 조건과 숫자로 적으세요. 목표 숫자는 지금 속도를 잰 뒤 개발팀과 함께 정하면 돼요.</li><li>기다리는 화면도 기획이에요. 빈 화면보다 자리 모양을 먼저 보여주거나(스켈레톤) 진행 상황을 알려 주면 덜 답답하게 느껴져요.</li><li>이벤트나 오픈 날처럼 [[트래픽]]이 몰릴 날은 미리 개발팀에 알려 주세요. 예상 인원과 시작 시각이 큰 도움이 돼요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이 화면이 느린데, 서버 응답을 기다리는 시간이 긴가요, 화면을 그리는 시간이 긴가요? 병목이 어디인지 먼저 재 볼 수 있을까요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>"모두의 AI" 기사는 막 문을 연 서비스에 이용자가 한꺼번에 몰리면 느려지거나 멈출 수 있다는 걸 보여줘요. Skydive 기사에서는 반응이 17배 빨라졌는데 일을 끝내는 시간은 5배 남짓 줄었죠. 앱이 열리기를 기다리는 시간처럼 AI가 줄일 수 없는 구간이 남아 있는 것도 한 이유예요. 한 구간만 빨라져서는 전체가 그만큼 빨라지지 않아요.</p></section>
+`},
+12:{min:'약 6분 · 앱스토어 심사와 업데이트',terms:["빌드","베타 테스트","앱 심사","단계적 출시","강제 업데이트"],body:`
+<section><h2>한 줄 요약</h2><p>웹은 서버에 올리면 바로 모두에게 바뀌지만, 앱은 <b>[[빌드]]를 만들어 앱스토어 [[앱 심사]]를 통과하고, 사용자 휴대폰에 새 버전이 깔려야(자동 또는 직접 업데이트)</b> 비로소 바뀌어요. 그래서 앱 출시는 일정과 버전 관리가 핵심이에요.</p></section>
+<section><h2>책 출판으로 비유하면</h2><div class="map"><div><b>원고 완성</b><small>빌드 · 설치할 수 있는 앱 파일</small></div><div><b>미리 읽기</b><small>베타 테스트 · 일부 사람에게 먼저</small></div><div><b>서점 입고 심사</b><small>앱 심사 · 애플·구글의 검토</small></div><div><b>판매와 개정판</b><small>출시와 업데이트</small></div></div><p>웹사이트가 벽에 붙인 공지라면, 앱은 독자 집으로 배달된 책이에요. 오타 하나를 고치려 해도 개정판을 찍어 독자가 새로 받게 해야 해요.</p></section>
+<section><h2>출시까지의 단계</h2><ol class="steps"><li><span><b>빌드 만들기</b> · 개발한 코드를 휴대폰에 설치할 수 있는 파일로 묶어요. 2.3.0 같은 버전 번호도 이때 붙여요.</span></li><li><span><b>베타 테스트</b> · 애플은 TestFlight, 구글은 Play Console의 내부·비공개 테스트로 일부 사람에게 먼저 깔아 보게 해요([[베타 테스트]]). 애플은 외부 테스터에게 처음 보낼 때도 간단한 검토를 거치고, 구글은 새로 만든 개인 개발자 계정이면 정식 출시 전에 테스터 12명 이상이 2주 이상 참여하는 비공개 테스트를 거쳐야 해요.</span></li><li><span><b>스토어 정보 준비</b> · 앱 이름, 설명, 스크린샷, 어떤 개인정보를 모으는지 같은 스토어 정보는 기획·마케팅이 함께 챙겨야 해요.</span></li><li><span><b>심사 제출</b> · 애플과 구글이 앱이 규칙(결제 방식, 개인정보, 콘텐츠 등)을 지키는지 검토해요. 보통 하루에서 며칠이 걸리지만, 거절되면 고쳐서 다시 내야 해요.</span></li><li><span><b>출시</b> · 통과하면 바로 내보내거나 날짜를 정해 내보내요. 처음엔 일부 사용자에게만 열어 주는 [[단계적 출시]]도 많이 써요. 다만 애플은 자동 업데이트를 켠 사용자를 7일에 걸쳐 늘리는 방식이라, 직접 업데이트하는 사람은 바로 받을 수 있어요.</span></li><li><span><b>지켜보기</b> · 앱이 갑자기 꺼지는 비율(크래시)과 리뷰를 보고, 문제가 크면 단계적 출시를 멈추거나 고친 버전을 빨리 다시 심사에 내요. 이미 설치된 앱을 되돌리기는 어려워서, 보통은 고친 새 버전으로 덮어요.</span></li></ol></section>
+<section><h2>앱만의 골칫거리: 옛 버전 사용자</h2><p>업데이트를 안 하는 사용자가 꼭 있어요. 그래서 서버는 한동안 옛 버전 앱의 요청도 받아 줘야 하고, 보안 문제처럼 꼭 필요할 때는 "업데이트해야 쓸 수 있어요" 화면을 띄우는 [[강제 업데이트]]를 써요. 사용자를 불편하게 하니 어떤 경우에 쓸지 기준을 미리 정해 두는 게 좋아요. 공지 문구나 배너처럼 자주 바뀌는 내용은 앱에 박아 두지 말고 서버에서 받아 오게 하면 심사 없이 바꿀 수 있어요. 다만 심사받은 앱의 기능 자체를 몰래 바꾸는 건 스토어 규칙 위반이에요.</p></section>
+<section><h2>실무에 써먹기 <small>기획자 포인트</small></h2><ul><li>출시일을 정할 때 심사 기간과 거절 뒤 재심사 시간을 일정에 넣으세요. 마케팅 날짜에 딱 맞춰 제출하면 위험해요.</li><li>스토어 스크린샷, 설명, 개인정보 항목도 기획 산출물이에요. 개발이 끝난 뒤가 아니라 미리 준비하세요.</li><li>"최소 지원 버전"과 강제 업데이트 기준을 정해 두세요. 예를 들어 결제 오류가 있는 버전은 강제 업데이트, 디자인 변경은 선택 업데이트처럼요.</li><li>앱 안에서 디지털 상품을 팔면 스토어 결제 규칙과 수수료가 따라와요. 결제 기획은 초기에 스토어 정책부터 확인하세요.</li></ul></section>
+<section><h2>개발자랑 대화할 때</h2><div class="talk">"이번 업데이트는 단계적 출시로 나갈까요? 문제가 생기면 멈추는 기준(크래시 비율 같은)도 미리 정해 둘까요?"</div></section>
+<section><h2>이번 호와 연결하기</h2><p>Adobe의 생성형 AI 끄기 설정은 Photoshop 28.1처럼 특정 버전부터 들어갔어요. 옛 버전을 쓰는 사람은 업데이트해야 이 설정을 볼 수 있죠. 기능이 "버전"에 묶인다는 걸 잘 보여 주는 예예요. Cline 기사에서 가입 중단일과 1월 15일 종료일을 미리 공지한 것도, 사용자가 대비할 시간을 주는 출시·종료 관리의 한 모습이에요.</p></section>
+`}};
+const LAST=()=>EPS.filter(e=>e.ok&&EPB[e.n]).pop()||EPS[0];
+
+function episode(n){
+ const e=EPS.find(x=>x.n===n),b=EPB[n];
+ if(!e||!b) return learn('series');
+ const r=S.ep[n],nx=EPS.find(x=>x.n===n+1);
+ return `<div class="wrap band"><a href="#learn" style="font-size:14px;color:var(--mut)">← 개발 상식 연재</a>
+ <div class="ahead"><div class="tag" style="margin-top:14px">개발 상식 연재 ${n}화</div><h1>${e.t}</h1>
+ <p style="color:var(--mut);margin:0">${b.min}</p></div>
+ <div class="agrid"><article class="body">${T(b.body)}</article>
+ <aside class="side"><div class="stick">
+  <button class="btn ${r?'ghost':'red'}" id="epd" data-n="${n}">${r?'읽음 표시 취소':n+'화 다 읽었어요'}</button>
+  ${nx?`<div><h3>다음 화 예고</h3><p style="margin:0">${nx.n}화. ${nx.t}</p></div>`:''}
+  <div><h3>이 글에 나온 용어</h3><div class="chips">${b.terms.map(t=>`<button class="chip term-chip" data-t="${t}">${t}</button>`).join('')}</div></div>
+ </div></aside></div></div>`;
+}
+
+const pop=document.getElementById('pop');
+function showTerm(t){
+ pop.querySelector('h4').textContent=t;
+ pop.querySelector('p').textContent=G[t]||'용어사전에 아직 없는 단어예요.';
+ pop.querySelector('a').href='#words';
+ pop.classList.add('show');
+}
+
+function go(){
+ const h=decodeURIComponent(location.hash.slice(1))||'home';
+ let html,nav='home';
+ if(h.startsWith('a-')) html=article(h.slice(2));
+ else if(h==='archive'){html=archive();nav='archive'}
+ else if(h==='learn'){html=learn('series');nav='learn'}
+ else if(h==='words'||h==='talk'){html=learn(h);nav='learn'}
+ else if(h.startsWith('ep-')){html=episode(+h.slice(3));nav='learn'}
+ else html=home();
+ app.innerHTML=html;
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===nav));
+ pop.classList.remove('show');
+ window.scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.term,.term-chip');
+ if(t){showTerm(t.dataset.t);return}
+ if(e.target.closest('#pop .x')){pop.classList.remove('show');return}
+ const rd=e.target.closest('#rd');
+ if(rd){S.read[rd.dataset.id]=!S.read[rd.dataset.id];save();go();return}
+ const ed=e.target.closest('#epd');
+ if(ed){const k=ed.dataset.n;S.ep[k]=!S.ep[k];save();go();return}
+ const f=e.target.closest('.f-chip');
+ if(f){F=f.dataset.f;app.innerHTML=archive();return}
+});
+document.addEventListener('change',e=>{
+ const c=e.target.closest('input[data-k]');
+ if(c){S.known[c.dataset.k]=c.checked;save()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='q') document.getElementById('gl').innerHTML=glist(e.target.value);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.classList.remove('show')});
+window.addEventListener('hashchange',go);
+go();
+}
+</script>
+</body>
+</html>
